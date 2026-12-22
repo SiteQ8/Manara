@@ -75,11 +75,11 @@ They cover the Python side. The browser has its own copy of the same logic in `d
 
 Manara is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When people who try a lesson keep stumbling at one step, the step is explained again in the lesson first, and the matching example in the book is then rewritten. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). A step at which people keep stumbling needs a clearer explanation, in the lesson and in the matching example in the book. It adds:
 
-- A four digit PIN against somebody who guesses, first with no lock on the account and then with one (chapter 6, Identity, Access and National Digital Identity)
+- A four-digit PIN against somebody who guesses, first with no lock on the account and then with one (chapter 6, Identity, Access and National Digital Identity)
 - Two people with one password and one hash, and what a salt changes (chapter 7, Cryptography and Trust Infrastructure)
-- Three attacks on a website that students try and then stop: SQL injection, cross site scripting and forged requests (chapter 9, Application Security and Open Banking)
+- Three attacks on a website that students try and then stop: SQL injection, cross-site scripting and forged requests (chapter 9, Application Security and Open Banking)
 - Where a link really goes: how to read an address from its end, also when it ends in com.kw or gov.sa (chapter 21, People, Culture and Workforce)
 
 The [About page](https://siteq8.github.io/Manara/about/) shows where each of these lands in the book.
@@ -92,18 +92,18 @@ The [About page](https://siteq8.github.io/Manara/about/) shows where each of the
 
 <a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-منارة 12 درسا قصيرا في أمن المعلومات لمن يبدأ، يشرح كل درس فكرة ثم يعطيك ما تجربه بيدك في المتصفح، وينتهي بالعادة التي تحميك.
+تضم منارة 12 درسا قصيرا في أمن المعلومات للمبتدئين، يشرح كل درس فكرة ثم يعطيك ما تجربه بيدك في المتصفح، وينتهي بالعادة التي تحميك.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين يتعثر من يجرب درسا في المنارة عند خطوة منه يعاد شرحها أولا في الدرس، ثم يعدل المثال المقابل لها في الكتاب.
+الخطوة التي يتعثر عندها من يجرب الدروس تحتاج إلى شرح أوضح، في الدرس وفي المثال الذي يقابله في الكتاب.
 
 - كلمتا مرور متطابقتان وبصمة واحدة لهما، ثم ماذا يغير الملح العشوائي (الفصل 5، التشفير)
 - رمز من أربعة أرقام أمام من يخمنه، بلا قفل ثم مع قفل للحساب (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
-- ثلاث هجمات على موقع واحد يجربها الطالب ثم يوقفها: حقن SQL والبرمجة النصية عبر المواقع والطلبات المزورة (الفصل 9، أمن التطبيقات والتطوير الآمن)
-- أين يذهب الرابط فعلا: كيف يقرأ العنوان من آخره، حتى لو انتهى بـ com.kw أو gov.sa (الفصل 17، العنصر البشري والتوعية الأمنية)
+- ثلاثة هجمات على موقع واحد يجربها الطالب ثم يوقفها: حقن SQL والبرمجة النصية عبر المواقع والطلبات المزورة (الفصل 9، أمن التطبيقات والتطوير الآمن)
+- أين يذهب الرابط فعلا: كيف يقرأ العنوان من آخره، ولو كان آخره com.kw أو gov.sa (الفصل 17، العنصر البشري والتوعية الأمنية)
 
 في [صفحة عن الأداة](https://siteq8.github.io/Manara/about/ar/) موضع كل إضافة من فصول الكتاب.
 
