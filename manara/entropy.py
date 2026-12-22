@@ -85,7 +85,7 @@ def strength_label(bits: float) -> str:
     if bits < 36:
         return "weak"
     if bits < 60:
-        return "reasonable"
+        return "enough only where tries are limited"
     if bits < 128:
         return "strong"
     return "very strong"

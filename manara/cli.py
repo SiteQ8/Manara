@@ -73,13 +73,16 @@ def _demo_strength(c):
         e = entropy.estimate(pw)
         col = c['r'] if e['entropy_bits'] < 40 else (c['y'] if e['entropy_bits'] < 60 else c['g'])
         print(f"  {col}{pw}{c['x']}")
-        print(f"      {e['entropy_bits']} bits, {e['label']}, cracks in about {e['crack_time']}")
+        print(f"      {e['entropy_bits']} bits, {e['label']}. A stolen hash holds for {e['crack_time']}")
+    print("\n  The first two are on the word lists that attackers start with, so they fall at once.")
 
 
 def _demo_phish(c):
     for url in ["https://www.paypal.com/account",
                 "http://paypal.com.secure-login.ru/verify",
                 "https://paypa1.com/login",
+                "https://ebank.example.com.kw/login",
+                "http://example.com.kw.renew-id.info/login",
                 "http://user@192.168.0.5/reset"]:
         r = phishing.analyze(url)
         col = c['r'] if r['verdict'] == "suspicious" else c['g']
@@ -147,19 +150,19 @@ def _demo_headers(c):
     from . import headers as H
     print(f"A response with no security headers:")
     r = H.check({})
-    print(f"  protected: {c['r']}{r['protected_pct']}%{c['x']}")
+    print(f"  {c['r']}{r['set']} of {r['of']} set{c['x']}")
     for m in r['missing']:
         print(f"      {c['d']}missing {m['name']}: blocks {m['blocks']}{c['x']}")
     good = {name: v[2] for name, v in H.CATALOG.items()}
     r2 = H.check(good)
-    print(f"\n  With all of them set: {c['g']}{r2['protected_pct']}% protected{c['x']}")
+    print(f"\n  {c['g']}{r2['set']} of {r2['of']} set{c['x']}: each of those doors is closed.")
 
 
 def _demo_bruteforce(c):
     r = bruteforce.simulate_pin("7391", lockout_after=3, lockout_seconds=300, online_guesses_per_second=10)
     print(f"  A 4 digit PIN is {r['space']} possibilities.")
     print(f"  Guessing in order found it in {r['tries']} tries.")
-    print(f"  With no limit at 10 per second: {c['r']}about {bruteforce.time_to_break(r['space'],10)/3600:.0f} hours worst case{c['x']}")
+    print(f"  With no limit, at 10 guesses per second: {c['r']}about {r['seconds_no_limit'] / 60:.0f} minutes{c['x']}")
     lock_days = r['seconds_with_lockout'] / 86400
     print(f"  With a lockout every 3 tries for 5 minutes: {c['g']}about {lock_days:.0f} days{c['x']}")
 

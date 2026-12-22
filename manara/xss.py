@@ -74,7 +74,8 @@ def explain() -> str:
         "them. The fix is the same shape as before: treat input as data. Escape it "
         "for the place it is going so that a script tag becomes the visible text of "
         "a script tag and never executes. A Content Security Policy and an HttpOnly "
-        "cookie, from the earlier lessons, are the defenses in depth behind that."
+        "cookie, which have lessons of their own further on, stand behind that as a "
+        "second line."
     )
 
 

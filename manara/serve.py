@@ -14,8 +14,9 @@ _DOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _TYPES = {
     ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
     ".js": "text/javascript; charset=utf-8", ".json": "application/json",
-    ".svg": "image/svg+xml", ".png": "image/png", ".txt": "text/plain; charset=utf-8",
-    ".ico": "image/x-icon",
+    ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
+    ".webp": "image/webp", ".woff2": "font/woff2",
+    ".txt": "text/plain; charset=utf-8", ".ico": "image/x-icon",
 }
 
 
@@ -25,10 +26,11 @@ class _Handler(BaseHTTPRequestHandler):
 
     def _resolve(self, path: str):
         path = path.split("?", 1)[0].split("#", 1)[0]
-        if path == "/" or path == "":
-            path = "/index.html"
+        if path == "" or path.endswith("/"):
+            path += "index.html"
         full = os.path.normpath(os.path.join(_DOCS, path.lstrip("/")))
-        if not full.startswith(_DOCS):
+        # the separator matters: without it a neighbour such as docs-old would pass
+        if not full.startswith(_DOCS + os.sep):
             return None
         return full
 

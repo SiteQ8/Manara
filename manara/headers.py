@@ -54,8 +54,7 @@ def check(headers: Dict[str, str]) -> Dict:
             present.append(entry)
         else:
             missing.append(entry)
-    score = round(100 * len(present) / len(CATALOG))
-    return {"present": present, "missing": missing, "protected_pct": score}
+    return {"present": present, "missing": missing, "set": len(present), "of": len(CATALOG)}
 
 
 def explain() -> str:

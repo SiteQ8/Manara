@@ -59,7 +59,7 @@ def explain() -> str:
         "obfuscation scrambles it so it is not obvious at a glance. Neither is "
         "encryption, because neither needs a secret to undo. base64 is just a "
         "way to write bytes with a safe alphabet, and anyone can decode it. A "
-        "Caesar shift and a XOR against a known key can be reversed the moment "
+        "Caesar shift and an XOR against a known key can be reversed the moment "
         "the method is known. Encryption is different in one essential way: "
         "without the key, undoing it is infeasible even when the method is fully "
         "public. If there is no key, there is no secrecy."

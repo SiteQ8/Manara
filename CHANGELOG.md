@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+- The browser lessons are laid out again. The first page opens with an exercise,
+  every lesson keeps the list of the others beside it, and there is an About page
+  and a tour.
+- Spot the phish finds the real domain under country endings such as .com.kw and
+  .gov.sa. It used to stop at two labels and name com.kw itself. It also points out
+  a whole address in front of the real one, reads a backslash and a question mark
+  as a browser does, and no longer suspects a link for having bank in its name.
+- The PIN exercise shows minutes and days as they are. The terminal rounded the
+  time without a lock to 0 hours.
+- The salt exercise no longer cracks a salted hash.
+- The strength of a password says where it is enough, at a login that limits
+  tries, and where it is not, once the hash is stolen.
+- The certificate lesson says correctly what the key in a certificate is for, and
+  its valid certificate lasts one year, as real ones may.
+- `manara serve` opens the About page and refuses a path outside the pages.
+
+66 tests pass.
+
 ## 0.3.0
 
 Completes the web attack trio and makes each lesson self checking.

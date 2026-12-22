@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import Dict, List
 
 # A tiny set of certificate authorities the browser is told to trust.
-TRUSTED_CAS = ["Example Trust CA", "Global Root CA", "Lets Encrypt Authority"]
+TRUSTED_CAS = ["Example Trust CA", "Global Root CA"]
 
 
 def _host_matches(pattern: str, hostname: str) -> bool:
@@ -74,26 +74,26 @@ def validate(cert: Dict, hostname: str, today: str) -> Dict:
 SCENARIOS = {
     "valid": {
         "label": "A normal, valid certificate",
-        "cert": {"subject": "shop.example.com", "issuer": "Lets Encrypt Authority",
-                 "valid_from": "2025-01-01", "valid_to": "2026-06-01", "self_signed": False},
+        "cert": {"subject": "shop.example.com", "issuer": "Example Trust CA",
+                 "valid_from": "2025-06-01", "valid_to": "2026-06-01", "self_signed": False},
         "hostname": "shop.example.com",
     },
     "expired": {
         "label": "An expired certificate",
-        "cert": {"subject": "shop.example.com", "issuer": "Lets Encrypt Authority",
+        "cert": {"subject": "shop.example.com", "issuer": "Example Trust CA",
                  "valid_from": "2023-01-01", "valid_to": "2024-01-01", "self_signed": False},
         "hostname": "shop.example.com",
     },
     "wrong_host": {
         "label": "A certificate for the wrong site",
         "cert": {"subject": "other-site.com", "issuer": "Global Root CA",
-                 "valid_from": "2025-01-01", "valid_to": "2026-06-01", "self_signed": False},
+                 "valid_from": "2025-06-01", "valid_to": "2026-06-01", "self_signed": False},
         "hostname": "shop.example.com",
     },
     "self_signed": {
         "label": "A self signed certificate",
         "cert": {"subject": "shop.example.com", "issuer": "shop.example.com",
-                 "valid_from": "2025-01-01", "valid_to": "2026-06-01", "self_signed": True},
+                 "valid_from": "2025-06-01", "valid_to": "2026-06-01", "self_signed": True},
         "hostname": "shop.example.com",
     },
 }
@@ -104,9 +104,10 @@ TODAY = "2025-09-01"
 def explain() -> str:
     return (
         "When you connect over https, the site sends a certificate that does two "
-        "jobs. It carries the key used to encrypt the connection, and it proves "
-        "the site is who it claims to be. Your browser accepts it only if three "
-        "things hold. The certificate must be within its validity dates, it must "
+        "jobs. It carries the site's public key, with which your browser checks "
+        "that the other end holds the matching private key, and it names the site "
+        "that this key belongs to. Your browser accepts it only if three things "
+        "hold. The certificate must be within its validity dates, it must "
         "be issued for the exact hostname you visited, and it must be signed by an "
         "authority your browser already trusts, forming an unbroken chain. If any "
         "check fails, the encryption might still work, but the identity is "

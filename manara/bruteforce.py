@@ -1,7 +1,7 @@
 """The logic behind the brute force and rate limiting lesson.
 
 It turns the size of a secret and the speed of guessing into a time, then shows
-how a lockout after a few wrong tries changes that time from seconds to years.
+how a lockout after a few wrong tries changes that time from minutes to days.
 The PIN simulation guesses in order so a learner can watch it land.
 """
 from __future__ import annotations
@@ -55,12 +55,12 @@ def explain() -> str:
         "A brute force attack simply tries every possibility. Whether that is "
         "hopeless or trivial depends on two numbers: how many possibilities there "
         "are, and how many the attacker can try each second. A four digit PIN is "
-        "only ten thousand possibilities, which falls in seconds if guessing is "
+        "only ten thousand possibilities, which falls in minutes if guessing is "
         "unlimited. Rate limiting changes the second number. If the system "
         "refuses further tries for several minutes after a few wrong ones, the "
-        "same PIN now takes days or years to work through, and the attacker is "
-        "loud while trying. This is why a short secret can still be safe behind a "
-        "lockout, and why a long secret is safer still."
+        "same PIN now takes days to work through, a six digit one takes years, "
+        "and the attacker is loud while trying. This is why a short secret can "
+        "still be safe behind a lockout, and why a long secret is safer still."
     )
 
 

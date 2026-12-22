@@ -25,13 +25,13 @@ class TestEncoding(unittest.TestCase):
 class TestHeaders(unittest.TestCase):
     def test_empty_is_unprotected(self):
         r = headers.check({})
-        self.assertEqual(r["protected_pct"], 0)
+        self.assertEqual((r["set"], r["of"]), (0, 5))
         self.assertEqual(len(r["missing"]), len(headers.CATALOG))
 
     def test_all_present_is_full(self):
         good = {name: v[2] for name, v in headers.CATALOG.items()}
         r = headers.check(good)
-        self.assertEqual(r["protected_pct"], 100)
+        self.assertEqual((r["set"], r["of"]), (5, 5))
 
     def test_case_insensitive(self):
         r = headers.check({"content-security-policy": "default-src 'self'"})

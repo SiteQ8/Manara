@@ -9,7 +9,7 @@ description = "Learn cybersecurity by doing. Short hands on lessons, each ending
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "SiteQ8" }]
+authors = [{ name = "Ali AlEnezi" }]
 keywords = ["security", "education", "learning", "cybersecurity", "training", "cli"]
 classifiers = [
   "Development Status :: 4 - Beta",
