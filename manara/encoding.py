@@ -55,19 +55,19 @@ def xor_from_hex(data_hex: str, key: str) -> str:
 
 def explain() -> str:
     return (
-        "Encoding changes how data is written so it can travel safely, and "
-        "obfuscation scrambles it so it is not obvious at a glance. Neither is "
-        "encryption, because neither needs a secret to undo. base64 is just a "
-        "way to write bytes with a safe alphabet, and anyone can decode it. A "
-        "Caesar shift and an XOR against a known key can be reversed the moment "
-        "the method is known. Encryption is different in one essential way: "
-        "without the key, undoing it is infeasible even when the method is fully "
-        "public. If there is no key, there is no secrecy."
+        "Encoding changes how data is written so that it can travel safely, "
+        "and obfuscation scrambles it so that it is not obvious at a glance. "
+        "Neither is encryption, because neither needs a secret to undo. "
+        "Base64 is a way to write bytes with a safe alphabet, and anyone can "
+        "decode it. A Caesar shift, or an XOR with a key that is known, "
+        "comes undone as soon as the method is known. Encryption is "
+        "different: everybody may know the method, and without the key they "
+        "still cannot undo it."
     )
 
 
 TAKEAWAY = (
-    "base64, hex, and simple XOR are not security. If data must stay secret, "
-    "encrypt it with a real algorithm and a real key, such as AES or the tools "
-    "in a vetted library."
+    "Base64, hex, and simple XOR protect nothing. Data that has to stay "
+    "secret needs real encryption with a key, such as AES, from a library "
+    "that others have reviewed."
 )

@@ -1,7 +1,7 @@
 """The logic behind the SQL injection lesson.
 
-This is a simulation for teaching, not a database. A tiny in memory table and a
-minimal evaluator for the WHERE clause are enough to show why string building a
+This is a simulation for teaching, not a database. A tiny in-memory table and a
+minimal evaluator for the WHERE clause are enough to show why building a
 query lets input change its meaning, and why treating input as data instead
 shuts that down. There is no real SQL engine and nothing here touches a real
 database.
@@ -100,20 +100,19 @@ CLASSIC_PAYLOAD = "' OR '1'='1"
 
 def explain() -> str:
     return (
-        "When an application builds a database query by pasting user input "
-        "directly into the text of the query, the input can break out of where "
-        "it was meant to sit and change what the query does. The classic example "
-        "in a login is to enter, as the password, a quote to close the string "
+        "When an application pastes what a visitor typed into the text of a "
+        "database query, the input can break out of its place and change "
+        "what the query does. The classic example is a login where the "
+        "attacker enters, as the password, a quote that closes the string "
         "and then a condition that is always true. The database now sees a "
-        "WHERE clause that always passes, and the login succeeds with no real "
-        "password. The fix is not to filter bad words, it is to never build "
-        "queries by pasting. Parameterized queries send the query and the values "
-        "separately, so input is always treated as data and can never become "
+        "WHERE clause that every row passes. Filtering out bad words does "
+        "not fix this. A parameterized query does: it sends the query and "
+        "the values separately, so input stays data and can never become "
         "part of the command."
     )
 
 
 TAKEAWAY = (
-    "Never build a query by concatenating input. Use parameterized queries, also "
-    "called prepared statements, so input is always data and never code."
+    "Never build a query by joining its text with input. Use parameterized "
+    "queries, also called prepared statements, so that input is always data."
 )

@@ -86,12 +86,12 @@ SCENARIOS = {
     },
     "wrong_host": {
         "label": "A certificate for the wrong site",
-        "cert": {"subject": "other-site.com", "issuer": "Global Root CA",
+        "cert": {"subject": "other-site.example", "issuer": "Global Root CA",
                  "valid_from": "2025-06-01", "valid_to": "2026-06-01", "self_signed": False},
         "hostname": "shop.example.com",
     },
     "self_signed": {
-        "label": "A self signed certificate",
+        "label": "A self-signed certificate",
         "cert": {"subject": "shop.example.com", "issuer": "shop.example.com",
                  "valid_from": "2025-06-01", "valid_to": "2026-06-01", "self_signed": True},
         "hostname": "shop.example.com",
@@ -103,21 +103,22 @@ TODAY = "2025-09-01"
 
 def explain() -> str:
     return (
-        "When you connect over https, the site sends a certificate that does two "
-        "jobs. It carries the site's public key, with which your browser checks "
-        "that the other end holds the matching private key, and it names the site "
-        "that this key belongs to. Your browser accepts it only if three things "
-        "hold. The certificate must be within its validity dates, it must "
-        "be issued for the exact hostname you visited, and it must be signed by an "
-        "authority your browser already trusts, forming an unbroken chain. If any "
-        "check fails, the encryption might still work, but the identity is "
-        "unproven, and that is exactly what the browser warning is telling you. A "
-        "self signed certificate fails the last check because anyone can make one."
+        "When you connect over https, the site sends a certificate that does "
+        "two jobs. It carries the site's public key, with which your browser "
+        "checks that the other end holds the matching private key, and it "
+        "names the site that this key belongs to. Your browser accepts it "
+        "only if three things hold. The certificate must be within its "
+        "validity dates, it must be issued for the exact hostname you "
+        "visited, and it must be signed by an authority your browser already "
+        "trusts, through an unbroken chain. If one of them fails, the "
+        "connection may still be encrypted, but the identity is unproven, "
+        "and that is what the warning tells you. A self-signed certificate "
+        "fails the last check, because anyone can make one."
     )
 
 
 TAKEAWAY = (
-    "A certificate warning means identity could not be proven, so treat the site "
-    "as untrusted and do not click through on anything that matters. Encryption "
-    "without a verified identity is encryption with a stranger."
+    "A certificate warning means that the site could not prove who it is. Do "
+    "not click through it on anything that matters, because your data may go "
+    "encrypted to a stranger."
 )

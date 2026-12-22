@@ -94,14 +94,14 @@
     }
     if (host.indexOf("xn--") >= 0)
       danger("Punycode in the domain",
-        "xn-- marks a domain written in non Latin letters. It can render as a name that looks identical to a real one while pointing elsewhere.");
+        "xn-- marks a domain written in non-Latin letters. The browser can show it as a name that looks the same as a real one while it leads elsewhere.");
     if (isIp(host))
       danger("The address is a raw IP, not a name",
         "Real services almost always use a domain name. A bare IP address in a link is a common sign of something hiding.");
     var reg = isIp(host) ? host : regDomain(host);
     if (!isIp(host) && host.split(".").length - reg.split(".").length >= 2)
       note("Many subdomains",
-        "A long stack of subdomains can bury the real domain, which is at the right hand end, here " + reg + ".");
+        "A long stack of subdomains can bury the real domain, which is at the right-hand end, here " + reg + ".");
     var front = host.slice(0, -reg.length - 1), named = false;
     for (var i = 0; i < BRANDS.length; i++) {
       if (host.indexOf(BRANDS[i]) >= 0 && reg.indexOf(BRANDS[i]) < 0) {
@@ -127,7 +127,7 @@
       }
     }
     if (/[^\x00-\x7F]/.test(host))
-      danger("Non standard characters in the domain",
+      danger("Non-standard characters in the domain",
         "The domain uses characters outside the plain Latin set, which can be chosen to look like ordinary letters.");
     if (scheme === "http")
       note("Not using https", "The link is plain http, so the connection is not encrypted. On its own this is not phishing, but sensitive sites should always use https.");
@@ -200,7 +200,7 @@
 
   var HEADERS = {
     "Content-Security-Policy": ["Lists exactly where scripts, styles, and other content may load from.",
-      "Cross site scripting, where injected script runs in your page.", "default-src 'self'"],
+      "Cross-site scripting, where injected script runs in your page.", "default-src 'self'"],
     "X-Content-Type-Options": ["Tells the browser to trust the declared content type and not guess.",
       "MIME sniffing, where a file is treated as script because the browser guessed.", "nosniff"],
     "X-Frame-Options": ["Controls whether your page may be placed inside a frame.",
@@ -224,14 +224,14 @@
     var httpOnly = !!flags.HttpOnly, secure = !!flags.Secure, sameSite = !!flags.SameSite;
     var risks = [], safe = [];
     (httpOnly ? safe : risks).push(httpOnly
-      ? { title: "Hidden from page scripts", detail: "HttpOnly is set, so page scripts cannot read the cookie, which blocks theft through cross site scripting." }
-      : { title: "Readable by page scripts", detail: "Without HttpOnly, any script on the page can read the cookie. A single cross site scripting bug then hands the whole session to an attacker." });
+      ? { title: "Hidden from page scripts", detail: "HttpOnly is set, so page scripts cannot read the cookie, which blocks theft through cross-site scripting." }
+      : { title: "Readable by page scripts", detail: "Without HttpOnly, any script on the page can read the cookie. A single cross-site scripting bug then hands the whole session to an attacker." });
     (secure ? safe : risks).push(secure
       ? { title: "Sent only over https", detail: "Secure is set, so the cookie is only ever sent over https and cannot be sniffed in the clear." }
       : { title: "Sent over plain http", detail: "Without Secure, the cookie rides along on any plain http request, where anyone on the network path can read it." });
     (sameSite ? safe : risks).push(sameSite
-      ? { title: "Held back on cross site requests", detail: "SameSite is set, so the cookie is not sent on requests started by other sites, which blocks cross site request forgery." }
-      : { title: "Sent on cross site requests", detail: "Without SameSite, the browser attaches the cookie even to requests started by another site, which is what makes cross site request forgery work." });
+      ? { title: "Held back on cross-site requests", detail: "SameSite is set, so the cookie is not sent on requests started by other sites, which blocks cross-site request forgery." }
+      : { title: "Sent on cross-site requests", detail: "Without SameSite, the browser attaches the cookie even to requests started by another site, which is what makes cross-site request forgery work." });
     return { risks: risks, safe: safe, exposure: risks.length, protected: safe.length };
   }
 
@@ -268,8 +268,8 @@
     expired: { label: "An expired certificate", hostname: "shop.example.com",
       cert: { subject: "shop.example.com", issuer: "Example Trust CA", valid_from: "2023-01-01", valid_to: "2024-01-01", self_signed: false } },
     wrong_host: { label: "A certificate for the wrong site", hostname: "shop.example.com",
-      cert: { subject: "other-site.com", issuer: "Global Root CA", valid_from: "2025-06-01", valid_to: "2026-06-01", self_signed: false } },
-    self_signed: { label: "A self signed certificate", hostname: "shop.example.com",
+      cert: { subject: "other-site.example", issuer: "Global Root CA", valid_from: "2025-06-01", valid_to: "2026-06-01", self_signed: false } },
+    self_signed: { label: "A self-signed certificate", hostname: "shop.example.com",
       cert: { subject: "shop.example.com", issuer: "shop.example.com", valid_from: "2025-06-01", valid_to: "2026-06-01", self_signed: true } }
   };
   var CERT_TODAY = "2025-09-01";
@@ -333,10 +333,10 @@
   }
 
   var QUIZ = [
-    { lesson: "hashing", q: "Why is storing a bare SHA256 of a password still risky?",
-      options: ["It can be decrypted with the right key", "The same password always hashes the same, so common ones can be matched from a precomputed list", "SHA256 is too slow to be practical", "It cannot store long passwords"],
-      answer: 1, why: "Hashes are deterministic, so identical passwords share a hash and a wordlist can be matched against many users at once." },
-    { lesson: "hashing", q: "What does adding a per user salt achieve?",
+    { lesson: "hashing", q: "Why is storing a bare SHA-256 of a password still risky?",
+      options: ["It can be decrypted with the right key", "The same password always hashes the same, so common ones can be matched from a precomputed list", "SHA-256 is too slow to be practical", "It cannot store long passwords"],
+      answer: 1, why: "Hashes are deterministic, so identical passwords share a hash, and one word list can be matched against many users at once." },
+    { lesson: "hashing", q: "What does adding a per-user salt achieve?",
       options: ["It encrypts the password", "It makes the hash shorter", "It makes each hash unique, so a precomputed list must be redone for every user", "It removes the need for a slow hash"],
       answer: 2, why: "A unique salt per user defeats precomputation, though a slow password hash is still needed to make each guess expensive." },
     { lesson: "strength", q: "Which password is strongest against guessing?",
@@ -350,40 +350,40 @@
       answer: 1, why: "Encoding needs no secret to reverse, so it hides nothing. Only encryption with a key keeps data secret." },
     { lesson: "phish", q: "In http://paypal.com.secure-login.example/verify, where does the link really go?",
       options: ["paypal.com", "secure-login.example", "verify", "It is safe because it says paypal"],
-      answer: 1, why: "The real domain is the last two labels before the first slash, here secure-login.example. The brand in front is decoration." },
+      answer: 1, why: "The real domain is the last two parts of the name before the first slash, here secure-login.example. The brand in front is decoration." },
     { lesson: "phish", q: "What is the safest habit when a link looks suspicious?",
       options: ["Click it to check", "Trust it if it uses https", "Do not click; go to the site yourself", "Forward it to a friend first"],
-      answer: 2, why: "https only means encrypted, not trustworthy. When unsure, navigate to the site directly instead of clicking." },
+      answer: 2, why: "https says that the connection is encrypted, and nothing about who is at the other end. Type the address yourself instead of clicking." },
     { lesson: "sqli", q: "Why does entering ' OR '1'='1 as a password bypass a naive login?",
-      options: ["It guesses the real password", "It closes the string and adds an always true condition, so the query matches every row", "It crashes the database", "It is a known admin backdoor"],
+      options: ["It guesses the real password", "It closes the string and adds a condition that is always true, so the query matches every row", "It crashes the database", "It is a known admin backdoor"],
       answer: 1, why: "The input breaks out of the string and changes the query's logic to something always true." },
     { lesson: "sqli", q: "What actually stops SQL injection?",
       options: ["Filtering out bad words", "Parameterized queries that treat input as data, never as query text", "Hiding error messages", "Using a longer password"],
       answer: 1, why: "Parameters send the query and the values separately, so input can never become part of the command." },
-    { lesson: "xss", q: "What makes cross site scripting possible?",
+    { lesson: "xss", q: "What makes cross-site scripting possible?",
       options: ["A weak password", "Input placed into a page without escaping, so markup in it runs", "An expired certificate", "A missing salt"],
       answer: 1, why: "Unescaped output lets a comment's script tag or event handler become part of the page and execute." },
-    { lesson: "xss", q: "What is the primary fix for cross site scripting?",
+    { lesson: "xss", q: "What is the primary fix for cross-site scripting?",
       options: ["Escape output for its context so input is shown as text", "Rename the input fields", "Use a faster server", "Block all HTML forms"],
       answer: 0, why: "Escaping output turns markup into harmless text. A Content Security Policy and HttpOnly cookies are defense in depth." },
-    { lesson: "csrf", q: "How does cross site request forgery make a bank act as you?",
+    { lesson: "csrf", q: "How does cross-site request forgery make a bank act as you?",
       options: ["It steals your password", "The browser attaches your session cookie even to a request started by another site", "It reads your screen", "It guesses your session id"],
       answer: 1, why: "The browser sends your session cookie automatically, so a hidden form on another site can post as you." },
-    { lesson: "csrf", q: "Which pair of defenses stops cross site request forgery?",
+    { lesson: "csrf", q: "Which pair of defenses stops cross-site request forgery?",
       options: ["A longer password and a captcha", "A secret CSRF token in your forms, and SameSite cookies", "Hiding the transfer button", "Encrypting the database"],
-      answer: 1, why: "A CSRF token cannot be known by the attacker's page, and a SameSite cookie is not sent cross site at all." },
+      answer: 1, why: "A CSRF token cannot be known by the attacker's page, and a SameSite cookie is not sent cross-site at all." },
     { lesson: "sessions", q: "What does the HttpOnly flag on a session cookie prevent?",
-      options: ["The cookie being sent over http", "Page scripts reading the cookie, blocking theft through cross site scripting", "The user logging out", "The cookie expiring"],
+      options: ["The cookie being sent over http", "Page scripts reading the cookie, blocking theft through cross-site scripting", "The user logging out", "The cookie expiring"],
       answer: 1, why: "HttpOnly hides the cookie from JavaScript, so an XSS bug cannot steal the session." },
     { lesson: "headers", q: "Which header most directly limits where scripts may load from?",
       options: ["Referrer-Policy", "Content-Security-Policy", "X-Frame-Options", "Strict-Transport-Security"],
-      answer: 1, why: "A Content Security Policy restricts script sources, the strongest header level defense against injected script." },
+      answer: 1, why: "A Content Security Policy restricts script sources, which is the strongest defense a header gives against injected script." },
     { lesson: "tls", q: "A site's certificate is valid and unexpired but issued for another hostname. What should happen?",
       options: ["The browser trusts it anyway", "The browser warns, because identity is not proven for this site", "It is fine as long as it is https", "The connection is faster"],
       answer: 1, why: "A certificate for the wrong name proves nothing about this site, so the browser cannot trust the identity." },
     { lesson: "traffic", q: "In a connection log, what is the signature of a port scan?",
       options: ["One source reaching many different ports or hosts in a short span", "A single connection to port 443", "Two users talking to the same server", "A slow download"],
-      answer: 0, why: "A scanner fans out across many ports or hosts. That spread, not any one connection, is the tell." }
+      answer: 0, why: "An ordinary client uses a port or two. A scanner tries many ports, or many machines, one after the other." }
   ];
   function gradeQuiz(answers) {
     var correct = 0, results = [];
@@ -422,53 +422,53 @@
   /* ---- the lessons, in the order they are taught ---- */
   var LESSONS = [
     { id: "hashing", title: "Hashing and passwords",
-      summary: "Why storing a hash helps, why identical passwords hashing alike hurts, and what salt fixes.",
-      explain: "A hash turns a password into a fixed fingerprint that cannot be reversed directly. Storing the hash instead of the password means a stolen database does not immediately hand over everyone's password. But the same password always produces the same hash, so an attacker can hash a list of common passwords once and match them against the stolen hashes. A salt, a random value stored with each user, makes every hash unique even for identical passwords, so that precomputation no longer works. A slow hash built for passwords, such as bcrypt, scrypt, or Argon2, then makes each try expensive.",
-      takeaway: "Store passwords with a slow, salted password hash such as bcrypt, scrypt, or Argon2. Never a bare MD5 or SHA256, and never the password itself." },
-    { id: "strength", title: "How strong is a password",
-      summary: "Measure a password in bits of entropy and see why length beats complexity.",
-      explain: "Password strength is not about symbols and capital letters, it is about how many equally likely possibilities an attacker must search. That number is entropy, measured in bits, and each extra bit doubles the work. Length adds bits far faster than complexity does, which is why a long passphrase of ordinary words beats a short scramble of symbols. The catch is that these estimates assume every character is random; a password built from a common word has far less real entropy, because an attacker guesses words, not characters.",
-      takeaway: "Favor length over complexity. A long unique passphrase, kept in a password manager and paired with two factor authentication, beats a short clever one." },
+      summary: "Why a site keeps a hash of your password, why the same password always gives the same hash, and what a salt changes.",
+      explain: "A hash turns a password into a fixed fingerprint that cannot be turned back into it. A site that keeps only the hash does not give everyone's password away at once when its database is stolen. But the same password always gives the same hash, so an attacker can hash a list of common passwords once and look for matches. A salt is a random value stored with each user and hashed together with the password. Two people with the same password then have different hashes, and a list prepared in advance is useless. A slow hash built for passwords, such as bcrypt, scrypt, or Argon2, makes each try expensive as well.",
+      takeaway: "Store passwords with a slow, salted password hash such as bcrypt, scrypt, or Argon2. Never use a bare MD5 or SHA-256, and never store the password itself." },
+    { id: "strength", title: "The strength of a password",
+      summary: "Measure a password in bits, and see why length counts for more than symbols.",
+      explain: "What makes a password strong is the number of possibilities an attacker has to go through. That number is its entropy, measured in bits, and each extra bit doubles the work. Length adds bits far faster than symbols do, which is why a long passphrase of ordinary words beats a short scramble of symbols. The measure assumes that every character was picked at random. A password built on a common word is much weaker than its number says, because an attacker tries words before characters.",
+      takeaway: "Choose length over tricks. Give each account a long passphrase of its own, keep them in a password manager, and turn on two-factor authentication." },
     { id: "bruteforce", title: "Brute force and rate limiting",
-      summary: "Turn a secret and a guess rate into a time, then watch a lockout change it.",
-      explain: "A brute force attack simply tries every possibility. Whether that is hopeless or trivial depends on two numbers: how many possibilities there are, and how many the attacker can try each second. A four digit PIN is only ten thousand possibilities, which falls in minutes if guessing is unlimited. Rate limiting changes the second number. If the system refuses further tries for several minutes after a few wrong ones, the same PIN now takes days, a six digit one takes years, and the attacker is loud while trying.",
-      takeaway: "Limit and slow failed attempts, and lock out after a few. Rate limiting can make even a short secret impractical to guess, and it makes attacks visible." },
+      summary: "Work out how long a PIN holds against somebody who guesses, then add a lock and see the answer change.",
+      explain: "A brute force attack tries every possibility. Whether that is hopeless or easy depends on two numbers: how many possibilities there are, and how many the attacker can try each second. A four-digit PIN has only ten thousand, and it falls in minutes when nothing limits the guessing. Rate limiting changes the second number. If the system refuses further tries for some minutes after a few wrong ones, the same PIN takes days and a six-digit one takes years, and every lock on the way is an alarm.",
+      takeaway: "Slow down failed tries, and lock the account after a few. Even a short secret then becomes impractical to guess, and the attack shows up in the logs." },
     { id: "encoding", title: "Encoding is not encryption",
-      summary: "base64, Caesar, and XOR all reverse without a secret, so they hide nothing.",
-      explain: "Encoding changes how data is written so it can travel safely, and obfuscation scrambles it so it is not obvious at a glance. Neither is encryption, because neither needs a secret to undo. base64 is just a way to write bytes with a safe alphabet, and anyone can decode it. A Caesar shift and an XOR against a known key reverse the moment the method is known. Encryption is different in one essential way: without the key, undoing it is infeasible even when the method is fully public. If there is no key, there is no secrecy.",
-      takeaway: "base64, hex, and simple XOR are not security. If data must stay secret, encrypt it with a real algorithm and a real key, such as AES or the tools in a vetted library." },
+      summary: "Base64, a Caesar shift, and XOR can all be undone without a secret, so they hide nothing.",
+      explain: "Encoding changes how data is written so that it can travel safely, and obfuscation scrambles it so that it is not obvious at a glance. Neither is encryption, because neither needs a secret to undo. Base64 is a way to write bytes with a safe alphabet, and anyone can decode it. A Caesar shift, or an XOR with a key that is known, comes undone as soon as the method is known. Encryption is different: everybody may know the method, and without the key they still cannot undo it.",
+      takeaway: "Base64, hex, and simple XOR protect nothing. Data that has to stay secret needs real encryption with a key, such as AES, from a library that others have reviewed." },
     { id: "phish", title: "Spot the phish",
-      summary: "Read a link the way an attacker hopes you will not, and find where it really goes.",
-      explain: "A phishing link works by looking like one thing and leading to another. The single most useful habit is to find the real domain, which is the last two labels before the first single slash, or the last three under a country ending such as .com.kw or .gov.sa, and ignore everything dressed up around it. Attackers pad links with a trusted brand in a subdomain, swap letters for lookalike digits or foreign characters, hide the true host after an @ sign, or use a raw IP address. None of these change where you land, only how the link reads at a glance.",
-      takeaway: "Read a link from the right. Find the real domain just before the first slash, two labels long, or three under an ending such as .com.kw, and do not trust the rest. When unsure, do not click; go to the site yourself." },
+      summary: "Find the part of a link that says where it really goes, whatever is written around it.",
+      explain: "A phishing link looks like one thing and leads to another. The habit to learn is to find the real domain: the last two parts of the name before the first single slash, or the last three under a country ending such as .com.kw or .gov.sa. Attackers dress it up. They put a trusted brand in a subdomain, swap letters for lookalike digits or foreign characters, hide the true host after an @ sign, or use a raw IP address. None of this changes where you land, only how the link reads at a glance.",
+      takeaway: "Read a link from the right. Find the real domain just before the first slash, two parts long, or three under an ending such as .com.kw, and do not trust the rest. When unsure, do not click, and go to the site yourself." },
     { id: "sqli", title: "SQL injection, safely",
-      summary: "See why building a query from input is dangerous, and why parameters end it.",
-      explain: "When an application builds a database query by pasting user input into the text of the query, the input can break out of where it was meant to sit and change what the query does. The classic login example is to enter, as the password, a quote to close the string and then a condition that is always true. The database now sees a WHERE clause that always passes. The fix is not to filter bad words, it is to never build queries by pasting. Parameterized queries send the query and the values separately, so input is always data and can never become part of the command.",
-      takeaway: "Never build a query by concatenating input. Use parameterized queries, also called prepared statements, so input is always data and never code." },
-    { id: "xss", title: "Cross site scripting",
-      summary: "Watch a comment break into a page and run, then watch escaping turn it into plain text.",
-      explain: "Cross site scripting is SQL injection's sibling. There, input broke into a database query; here, input breaks into the HTML of a page. When a site takes something a user typed, a comment, a name, a search term, and drops it into the page without escaping, any markup in it becomes part of the page. A comment containing a script tag or an event handler then runs in every visitor's browser, where it can read their session cookie or act as them. The fix is the same shape as before: treat input as data. Escape it for the place it is going, so a script tag becomes the visible text of a script tag and never executes. A Content Security Policy and an HttpOnly cookie, which have lessons of their own further on, stand behind that as a second line.",
-      takeaway: "Escape output for its context, or use a framework that does it by default, so user input is never treated as markup. Add a Content Security Policy and HttpOnly cookies as defense in depth." },
-    { id: "csrf", title: "Cross site request forgery",
+      summary: "See what happens when a query is built from what a visitor types, and how parameters stop it.",
+      explain: "When an application pastes what a visitor typed into the text of a database query, the input can break out of its place and change what the query does. The classic example is a login where the attacker enters, as the password, a quote that closes the string and then a condition that is always true. The database now sees a WHERE clause that every row passes. Filtering out bad words does not fix this. A parameterized query does: it sends the query and the values separately, so input stays data and can never become part of the command.",
+      takeaway: "Never build a query by joining its text with input. Use parameterized queries, also called prepared statements, so that input is always data." },
+    { id: "xss", title: "Cross-site scripting",
+      summary: "Watch a comment break into a page and run, then see escaping turn it into plain text.",
+      explain: "Cross-site scripting is the same mistake as SQL injection in another place: there the input broke into a database query, here it breaks into the HTML of a page. When a site takes something a visitor typed, such as a comment, a name, or a search term, and puts it into the page without escaping, any markup in it becomes part of the page. A comment with a script tag or an event handler in it then runs in the browser of every visitor, where it can read their session cookie or act as them. The fix follows the same idea: treat input as data. Escape it for the place it is going to, so that a script tag is shown as text and never runs. A Content Security Policy and an HttpOnly cookie, which have lessons of their own further on, are the second line behind that.",
+      takeaway: "Escape output for the place it goes to, or use a framework that does it by default. Add a Content Security Policy and HttpOnly cookies as a second line of defense." },
+    { id: "csrf", title: "Cross-site request forgery",
       summary: "See how a hidden form on another site can act as you, and the two defenses that stop it.",
-      explain: "Cross site request forgery is the quiet member of the web attack trio. It does not steal your password or inject code. It abuses a convenience: your browser attaches your session cookie to every request bound for a site, even a request started by a different site. So if you are logged in to your bank and then visit an attacker's page, a hidden form there can post a transfer to the bank, and the browser will helpfully include your session. The bank sees a request that looks like it came from you. Two defenses stop it. A CSRF token is a secret the real site puts in its own forms and checks on submit, which the attacker's page cannot know. A SameSite cookie, from the sessions lesson, tells the browser not to send the session on cross site requests at all, so the forged request arrives with no session.",
-      takeaway: "Protect every state changing request with a CSRF token or SameSite cookies, and never let a plain GET change state. If a request can act as the user, make sure it truly came from your own site." },
+      explain: "This attack steals no password and injects no code. It uses something your browser does by itself: it attaches your session cookie to every request for a site, even a request that another site started. So if you are logged in to your bank and then visit an attacker's page, a hidden form there can post a transfer to the bank, and your session goes with it. The bank sees a request that looks like yours. Two defenses stop it. A CSRF token is a secret that the real site puts in its own forms and checks when they come back, and the attacker's page cannot know it. A SameSite cookie, explained in the lesson on sessions, is not sent with requests from other sites, so the forged request arrives with no session.",
+      takeaway: "Protect every request that changes something with a CSRF token or SameSite cookies, and never let a plain GET change anything." },
     { id: "sessions", title: "Cookies and sessions",
-      summary: "A session cookie is a key. Toggle its flags and see which attacks open and close.",
-      explain: "After you log in, the server gives your browser a session cookie, a random id that stands in for you on every later request. That is convenient, but it means the cookie is a key: whoever holds it is you, with no password needed. Three flags decide how well that key is guarded. HttpOnly keeps page scripts from reading it, so a cross site scripting bug cannot steal it. Secure keeps it off plain http, so it cannot be sniffed. SameSite keeps it from being sent on requests started by other sites, which stops cross site request forgery. Leaving any of the three off opens a specific and well known attack.",
-      takeaway: "Set HttpOnly, Secure, and SameSite on session cookies, and give sessions a short life and a real logout. The cookie is a key, so guard it like one." },
+      summary: "A session cookie works like a key. Set its flags one by one and see which attacks they stop.",
+      explain: "After you log in, the server gives your browser a session cookie, a random id that stands in for you on every later request. It saves you from typing the password again, and it also means that whoever holds the cookie is you. Three flags decide how well it is guarded. HttpOnly keeps page scripts from reading it, so a cross-site scripting bug cannot steal it. Secure keeps it off plain http, so nobody on the network can read it on the way. SameSite keeps it from being sent with requests started by other sites, which stops cross-site request forgery. Each flag that is missing leaves its attack open.",
+      takeaway: "Set HttpOnly, Secure, and SameSite on session cookies, and give sessions a short life and a logout that really ends them." },
     { id: "headers", title: "Security headers",
-      summary: "Flip the browser security headers and see which attack each one blocks.",
-      explain: "A web server can send a handful of response headers that tell the browser how to protect the page. They cost nothing and each one closes a specific door. A Content Security Policy limits where scripts may come from. nosniff stops the browser guessing a file into something dangerous. Frame options stop your page being used in a clickjacking overlay. Strict transport security pins the site to https. A referrer policy stops your URLs, which may carry tokens, leaking to other sites. Missing headers are not a breach by themselves, they are removed safety nets.",
-      takeaway: "Set the security headers on every response. They are cheap, they break little, and each one removes a whole class of browser side attack." },
+      summary: "Turn on the security headers one by one and see which attack each of them blocks.",
+      explain: "A web server can send a handful of response headers that tell the browser how to protect the page. They cost nothing, and each one closes one door. A Content Security Policy limits where scripts may come from. nosniff stops the browser from guessing the type of a file and running it as a script. X-Frame-Options stops your page from being used in a clickjacking overlay. Strict-Transport-Security keeps the site on https. A Referrer-Policy keeps your URLs, which may carry tokens, from leaking to other sites. A missing header is not a breach in itself, but it leaves the browser without that protection.",
+      takeaway: "Set the security headers on every response. Try the Content Security Policy on a test copy first, because it can block your own scripts too." },
     { id: "tls", title: "TLS and certificates",
       summary: "See the three checks a browser runs on a certificate, and why each warning appears.",
-      explain: "When you connect over https, the site sends a certificate that does two jobs. It carries the site's public key, with which your browser checks that the other end holds the matching private key, and it names the site that this key belongs to. Your browser accepts it only if three things hold. The certificate must be within its validity dates, it must be issued for the exact hostname you visited, and it must be signed by an authority your browser already trusts, forming an unbroken chain. If any check fails, the encryption might still work, but the identity is unproven, and that is exactly what the browser warning is telling you. A self signed certificate fails the last check because anyone can make one.",
-      takeaway: "A certificate warning means identity could not be proven, so treat the site as untrusted and do not click through on anything that matters. Encryption without a verified identity is encryption with a stranger." },
+      explain: "When you connect over https, the site sends a certificate that does two jobs. It carries the site's public key, with which your browser checks that the other end holds the matching private key, and it names the site that this key belongs to. Your browser accepts it only if three things hold. The certificate must be within its validity dates, it must be issued for the exact hostname you visited, and it must be signed by an authority your browser already trusts, through an unbroken chain. If one of them fails, the connection may still be encrypted, but the identity is unproven, and that is what the warning tells you. A self-signed certificate fails the last check, because anyone can make one.",
+      takeaway: "A certificate warning means that the site could not prove who it is. Do not click through it on anything that matters, because your data may go encrypted to a stranger." },
     { id: "traffic", title: "Reading traffic",
-      summary: "Spot a port scan in a connection log by hand, the idea at the heart of NetHawk.",
-      explain: "Most defensive work starts with reading traffic, and the most basic pattern to recognize is a port scan. Normal clients talk to a service or two on their usual ports. A scanner does the opposite: a single source reaches for a long list of ports on a target, or the same port across many hosts, probing to learn what is open. You do not need fancy tools to see it, only to group the log by source and count how many distinct ports or hosts each one touched. One address with a count far above the rest is the scanner, and that spread is its fingerprint. This is exactly what a tool like NetHawk automates over a real capture.",
-      takeaway: "Watch for one source fanning out across many ports or many hosts. That spread, not any single connection, is the signature of a scan. Group by source, count the spread, and the outlier stands out." }
+      summary: "Find a port scan in a connection log by hand, the way NetHawk finds one in a capture.",
+      explain: "A defender reads a lot of traffic, and the first pattern to learn is the port scan. Normal clients talk to a service or two on their usual ports. A scanner does the opposite: one source tries a long list of ports on a target, or the same port on many machines, to learn what is open. You can see it without any tool. Group the log by source, and count how many different ports or machines each one touched. The address with a count far above the rest is the scanner. NetHawk does the same counting over a real capture.",
+      takeaway: "Group the connections by source, and count the ports and machines each one reached. One connection says nothing on its own. A source that reached many ports, or many machines, is scanning." }
   ];
 
   /* ---- pieces the exercises share ---- */
@@ -476,12 +476,12 @@
   function verdict(kind, head, rest) { return "<p class='verdict " + kind + "'><b>" + esc(head) + "</b>" + (rest ? " " + rest : "") + "</p>"; }
   function item(kind, title, detail) { return "<li class='" + kind + "'><b>" + esc(title) + "</b>" + (detail ? "<span>" + esc(detail) + "</span>" : "") + "</li>"; }
   function items(list) { return "<ul class='items'>" + list.join("") + "</ul>"; }
-  function shown(label, text) { return "<p class='small'>" + label + "</p><pre>" + esc(text) + "</pre>"; }
+  function shown(label, text) { return "<p class='small'>" + label + "</p><pre dir='auto'>" + esc(text) + "</pre>"; }
   function out(root) { var o = el("div", "out"); o.setAttribute("aria-live", "polite"); root.appendChild(o); return o; }
   function field(root, label, value, tag) {
     var l = el("label", "field", esc(label)), n = el(tag || "input");
     if (!tag) { n.type = "text"; n.autocomplete = "off"; n.spellcheck = false; }
-    n.value = value;
+    n.dir = "auto"; n.value = value;
     l.appendChild(n); root.appendChild(l);
     return n;
   }
@@ -545,10 +545,10 @@
       async function crack() {
         var target = await sha256Hex(salt + inp.value), n = COMMON_PASSWORDS.length;
         for (var i = 0; i < n; i++) {
-          // a thief with a ready made list has hashed the words without this user's salt
+          // a thief with a ready-made list has hashed the words without this user's salt
           if (await sha256Hex(COMMON_PASSWORDS[i]) === target) { res.innerHTML = verdict("bad", "Cracked.", "It was word " + (i + 1) + " of a list of " + n + ": " + esc(COMMON_PASSWORDS[i]) + "."); return; }
         }
-        res.innerHTML = verdict("good", "Not found.", salt ? "The ready made list of hashes is useless here. It would have to be made again for this one user." : "It is not among the " + n + " words of the list. A real list has millions.");
+        res.innerHTML = verdict("good", "Not found.", salt ? "The ready-made list of hashes is useless here. It would have to be made again for this one user." : "It is not among the " + n + " words of the list. A real list has millions.");
       }
       inp.oninput = function () { res.innerHTML = ""; draw(); };
       draw();
@@ -559,8 +559,10 @@
       function draw() {
         var pw = inp.value, bits = entropyBits(pw), lab = strengthLabel(bits), kind = lab[1] === "warn" ? "plain" : lab[1];
         bar(Math.min(1, bits / 128), kind);
-        o.innerHTML = verdict(kind, bits.toFixed(0) + " bits, " + lab[0] + ".", "If its hash is stolen, 100 billion tries a second find it in " + humanTime(Math.pow(2, bits) / 2 / 1e11) + " on average.") +
-          "<p class='small'>" + pw.length + " characters, each one of " + charsetSize(pw) + ". This counts them as if they were picked at random, so a word from a dictionary is weaker than it looks.</p>";
+        if (!pw) { o.innerHTML = verdict("plain", "Type a password to see its strength."); return; }
+        var time = Math.pow(2, bits) / 2 / 1e11;
+        o.innerHTML = verdict(kind, bits.toFixed(0) + " bits, " + lab[0] + ".", "If its hash is stolen, 100 billion tries a second " + (isFinite(time) ? "find it in " + humanTime(time) + " on average." : "never find it.")) +
+          "<p class='small'>" + (pw.length === 1 ? "1 character, one of " + charsetSize(pw) + "." : pw.length + " characters, each one of " + charsetSize(pw) + ". This counts them as if they were picked at random, so a word from a dictionary is weaker than it looks.") + "</p>";
       }
       inp.oninput = draw; draw();
     } },
@@ -638,7 +640,7 @@
       function draw() {
         var r = analyzeSession(state), flags = Object.keys(state).filter(function (n) { return state[n]; });
         top.innerHTML = shown("The cookie, as the server sends it", ["session=" + sid].concat(flags.map(function (f) { return f === "SameSite" ? "SameSite=Lax" : f; })).join("; "));
-        o.innerHTML = verdict(r.exposure ? "bad" : "good", r.exposure ? r.exposure + " of 3 ways in are open." : "All three are closed.") +
+        o.innerHTML = verdict(r.exposure ? "bad" : "good", r.exposure ? r.exposure + " of 3 ways in " + (r.exposure === 1 ? "is" : "are") + " open." : "All three are closed.") +
           items(r.risks.map(function (s) { return item("bad", s.title, s.detail); }).concat(r.safe.map(function (s) { return item("good", s.title, s.detail); })));
       }
       draw();
@@ -658,7 +660,7 @@
       function draw() {
         var sc = CERT_SCENARIOS[how.value], r = validateCert(sc.cert, sc.hostname, CERT_TODAY);
         o.innerHTML = "<p>You opened " + esc(sc.hostname) + ". The certificate names " + esc(sc.cert.subject) + " and was issued by " + esc(sc.cert.issuer) + ".</p>" +
-          verdict(r.trusted ? "good" : "bad", r.trusted ? "Trusted, and nothing is shown." : "The browser shows a warning.") + items(r.checks.map(function (c) { return item(c.ok ? "good" : "bad", (c.ok ? "Passed: " : "Failed: ") + lower(c.name), c.note); }));
+          verdict(r.trusted ? "good" : "bad", r.trusted ? "Trusted, and no warning appears." : "The browser shows a warning.") + items(r.checks.map(function (c) { return item(c.ok ? "good" : "bad", (c.ok ? "Passed: " : "Failed: ") + lower(c.name), c.note); }));
       }
       how.onchange = draw; draw();
     } },
@@ -719,7 +721,7 @@
     $("index").innerHTML = LESSONS.map(function (m, j) { return "<li><a href='#" + m.id + "'" + (i === j ? " aria-current='page'" : "") + ">" + esc(m.title) + (isDone(m.id) ? "<em>Done</em>" : "") + "</a></li>"; }).join("");
     box.innerHTML = "<h1>" + esc(l.title) + "</h1><p class='small'>Lesson " + (i + 1) + " of " + LESSONS.length + "</p><p class='explain'>" + esc(l.explain) + "</p>";
     var lab = el("section", "lab"); lab.appendChild(el("h2", null, esc(x.title))); lab.appendChild(el("p", "small", esc(x.hint))); box.appendChild(lab); x.draw(lab);
-    box.appendChild(el("section", "keep", "<h2>What to keep from it</h2><p>" + esc(l.takeaway) + "</p>"));
+    box.appendChild(el("section", "keep", "<h2>What to remember</h2><p>" + esc(l.takeaway) + "</p>"));
     var ask = QUIZ.filter(function (q) { return q.lesson === l.id; });
     if (ask.length) { var s = el("section", "check"); s.appendChild(el("h2", null, ask.length === 1 ? "One question" : "Two questions")); ask.forEach(function (q) { s.appendChild(question(q)); }); box.appendChild(s); }
     var end = row(box);

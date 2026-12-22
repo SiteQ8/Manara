@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The words of the lessons and of the quiz are edited, and they are the same in
+  the browser and in the terminal. A test compares them.
+- The terminal gives the time a PIN holds as the browser does: 12 minutes, or 8
+  days with the lock.
 - The browser lessons are laid out again. The first page opens with an exercise,
   every lesson keeps the list of the others beside it, and there is an About page
   and a tour.

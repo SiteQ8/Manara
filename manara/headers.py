@@ -13,7 +13,7 @@ from typing import Dict, List
 CATALOG = {
     "Content-Security-Policy": (
         "Lists exactly where scripts, styles, and other content may load from.",
-        "Cross site scripting, where injected script runs in your page.",
+        "Cross-site scripting, where injected script runs in your page.",
         "default-src 'self'",
     ),
     "X-Content-Type-Options": (
@@ -28,7 +28,7 @@ CATALOG = {
     ),
     "Strict-Transport-Security": (
         "Forces every future visit to use https, even if a link says http.",
-        "Downgrade and interception on the first or a later plain http request.",
+        "Downgrade and interception on a plain http request.",
         "max-age=63072000; includeSubDomains",
     ),
     "Referrer-Policy": (
@@ -60,18 +60,19 @@ def check(headers: Dict[str, str]) -> Dict:
 def explain() -> str:
     return (
         "A web server can send a handful of response headers that tell the "
-        "browser how to protect the page. They cost nothing and each one closes "
-        "a specific door. A Content Security Policy limits where scripts may come "
-        "from, which is the strongest defense against injected script. nosniff "
-        "stops the browser guessing a file into something dangerous. Frame "
-        "options stop your page being used in a clickjacking overlay. Strict "
-        "transport security pins the site to https. A referrer policy stops your "
-        "URLs, which may carry tokens, leaking to other sites. Missing headers "
-        "are not a breach by themselves, they are removed safety nets."
+        "browser how to protect the page. They cost nothing, and each one "
+        "closes one door. A Content Security Policy limits where scripts may "
+        "come from. nosniff stops the browser from guessing the type of a "
+        "file and running it as a script. X-Frame-Options stops your page "
+        "from being used in a clickjacking overlay. "
+        "Strict-Transport-Security keeps the site on https. A "
+        "Referrer-Policy keeps your URLs, which may carry tokens, from "
+        "leaking to other sites. A missing header is not a breach in itself, "
+        "but it leaves the browser without that protection."
     )
 
 
 TAKEAWAY = (
-    "Set the security headers on every response. They are cheap, they break "
-    "little, and each one removes a whole class of browser side attack."
+    "Set the security headers on every response. Try the Content Security "
+    "Policy on a test copy first, because it can block your own scripts too."
 )

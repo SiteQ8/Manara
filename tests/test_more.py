@@ -76,7 +76,7 @@ class TestLessonsAndCli(unittest.TestCase):
             with contextlib.redirect_stdout(buf):
                 rc = main(["learn", lesson_id, "--no-color"])
             self.assertEqual(rc, 0, lesson_id)
-            self.assertIn("Takeaway", buf.getvalue())
+            self.assertIn("What to remember", buf.getvalue())
 
     def test_unknown_lesson_errors(self):
         rc = main(["learn", "nope", "--no-color"])

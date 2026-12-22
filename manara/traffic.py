@@ -69,20 +69,19 @@ def detect_port_scan(log: List[Tuple[str, str, int]], port_threshold: int = 15) 
 
 def explain() -> str:
     return (
-        "Most defensive work starts with reading traffic, and the most basic "
-        "pattern to recognize is a port scan. Normal clients talk to a service or "
-        "two on their usual ports. A scanner does the opposite: a single source "
-        "reaches for a long list of ports on a target, or the same port across "
-        "many hosts, probing to learn what is open. You do not need fancy tools to "
-        "see it, only to group the log by source and count how many distinct ports "
-        "or hosts each one touched. One address with a count far above the rest is "
-        "the scanner, and that spread is its fingerprint. This is exactly what a "
-        "tool like NetHawk automates over a real capture."
+        "A defender reads a lot of traffic, and the first pattern to learn "
+        "is the port scan. Normal clients talk to a service or two on their "
+        "usual ports. A scanner does the opposite: one source tries a long "
+        "list of ports on a target, or the same port on many machines, to "
+        "learn what is open. You can see it without any tool. Group the log "
+        "by source, and count how many different ports or machines each one "
+        "touched. The address with a count far above the rest is the "
+        "scanner. NetHawk does the same counting over a real capture."
     )
 
 
 TAKEAWAY = (
-    "Watch for one source fanning out across many ports or many hosts. That spread, "
-    "not any single connection, is the signature of a scan. Group by source, count "
-    "the spread, and the outlier stands out."
+    "Group the connections by source, and count the ports and machines each "
+    "one reached. One connection says nothing on its own. A source that "
+    "reached many ports, or many machines, is scanning."
 )

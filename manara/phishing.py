@@ -75,8 +75,8 @@ def analyze(url: str) -> Dict:
 
     if "xn--" in host_l:
         danger("Punycode in the domain",
-                "xn-- marks a domain written in non Latin letters. It can render as "
-                "a name that looks identical to a real one while pointing elsewhere.")
+                "xn-- marks a domain written in non-Latin letters. The browser can show it as "
+                "a name that looks the same as a real one while it leads elsewhere.")
 
     if _is_ip_literal(host_l):
         danger("The address is a raw IP, not a name",
@@ -87,7 +87,7 @@ def analyze(url: str) -> Dict:
     if not _is_ip_literal(host_l) and len(host_l.split(".")) - len(reg.split(".")) >= 2:
         note("Many subdomains",
              "A long stack of subdomains like a.b.c.example.com can bury the real "
-             "domain, which is at the right hand end, here " + reg + ".")
+             "domain, which is at the right-hand end, here " + reg + ".")
     for brand in COMMON_BRANDS:
         if brand in host_l and brand not in reg:
             danger("A brand name sits in the subdomain",
@@ -112,7 +112,7 @@ def analyze(url: str) -> Dict:
                 break
 
     if any(ord(c) > 127 for c in host_l):
-        danger("Non standard characters in the domain",
+        danger("Non-standard characters in the domain",
                 "The domain uses characters outside the plain Latin set, which can be "
                 "chosen to look like ordinary letters.")
 
@@ -127,19 +127,20 @@ def analyze(url: str) -> Dict:
 
 def explain() -> str:
     return (
-        "A phishing link works by looking like one thing and leading to another. "
-        "The single most useful habit is to find the real domain, which is the "
-        "last two labels before the first single slash, or the last three under a "
-        "country ending such as .com.kw or .gov.sa, and ignore everything dressed "
-        "up around it. Attackers pad links with a trusted brand in a "
-        "subdomain, swap letters for lookalike digits or foreign characters, hide "
-        "the true host after an @ sign, or use a raw IP address. None of these "
-        "change where you actually land, only how the link reads at a glance."
+        "A phishing link looks like one thing and leads to another. The "
+        "habit to learn is to find the real domain: the last two parts of "
+        "the name before the first single slash, or the last three under a "
+        "country ending such as .com.kw or .gov.sa. Attackers dress it up. "
+        "They put a trusted brand in a subdomain, swap letters for lookalike "
+        "digits or foreign characters, hide the true host after an @ sign, "
+        "or use a raw IP address. None of this changes where you land, only "
+        "how the link reads at a glance."
     )
 
 
 TAKEAWAY = (
-    "Read a link from the right. Find the real domain just before the first slash, "
-    "two labels long, or three under an ending such as .com.kw, and do not trust the "
-    "rest. When unsure, do not click; go to the site yourself."
+    "Read a link from the right. Find the real domain just before the first "
+    "slash, two parts long, or three under an ending such as .com.kw, and do "
+    "not trust the rest. When unsure, do not click, and go to the site "
+    "yourself."
 )

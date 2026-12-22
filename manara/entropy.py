@@ -106,19 +106,19 @@ def estimate(password: str, guesses_per_second: float = OFFLINE_FAST) -> Dict:
 
 def explain() -> str:
     return (
-        "Password strength is not about symbols and capital letters, it is "
-        "about how many equally likely possibilities an attacker has to search. "
-        "That number is entropy, measured in bits, and each extra bit doubles "
-        "the work. Length adds bits far faster than complexity does, which is "
-        "why a long passphrase of ordinary words beats a short scramble of "
-        "symbols. The catch is that these estimates assume every character is "
-        "random. A real password built from a common word has much less "
-        "entropy than the formula shows, because an attacker guesses words, "
-        "not characters."
+        "What makes a password strong is the number of possibilities an "
+        "attacker has to go through. That number is its entropy, measured in "
+        "bits, and each extra bit doubles the work. Length adds bits far "
+        "faster than symbols do, which is why a long passphrase of ordinary "
+        "words beats a short scramble of symbols. The measure assumes that "
+        "every character was picked at random. A password built on a common "
+        "word is much weaker than its number says, because an attacker tries "
+        "words before characters."
     )
 
 
 TAKEAWAY = (
-    "Favor length over complexity. A long unique passphrase, kept in a password "
-    "manager and paired with two factor authentication, beats a short clever one."
+    "Choose length over tricks. Give each account a long passphrase of its "
+    "own, keep them in a password manager, and turn on two-factor "
+    "authentication."
 )

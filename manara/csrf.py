@@ -1,7 +1,7 @@
-"""The logic behind the cross site request forgery lesson.
+"""The logic behind the cross-site request forgery lesson.
 
-This completes the web attack trio. SQL injection broke into a query, cross site
-scripting broke into a page, and cross site request forgery abuses something
+This completes the web attack trio. SQL injection broke into a query, cross-site
+scripting broke into a page, and cross-site request forgery abuses something
 quieter: the browser attaches your session cookie to every request to a site,
 even requests started by another site. So a hidden form on an attacker's page
 can make your bank act as you. This module simulates one transfer endpoint and
@@ -56,7 +56,7 @@ def attempt_transfer(cross_site: bool, token: Optional[str],
     }
 
 
-# Ready made scenarios for the lesson.
+# Ready-made scenarios for the lesson.
 SCENARIOS = {
     "legit": {
         "label": "You click Transfer on the real bank site",
@@ -79,22 +79,21 @@ SCENARIOS = {
 
 def explain() -> str:
     return (
-        "Cross site request forgery is the quiet member of the web attack trio. It "
-        "does not steal your password or inject code. It abuses a convenience: your "
-        "browser attaches your session cookie to every request bound for a site, "
-        "even a request started by a different site. So if you are logged in to "
-        "your bank and then visit an attacker's page, a hidden form there can post a "
-        "transfer to the bank, and the browser will helpfully include your session. "
-        "The bank sees a request that looks like it came from you. Two defenses stop "
-        "it. A CSRF token is a secret the real site puts in its own forms and checks "
-        "on submit, which the attacker's page cannot know. A SameSite cookie, from "
-        "the sessions lesson, tells the browser not to send the session on cross "
-        "site requests at all, so the forged request arrives with no session."
+        "This attack steals no password and injects no code. It uses "
+        "something your browser does by itself: it attaches your session "
+        "cookie to every request for a site, even a request that another "
+        "site started. So if you are logged in to your bank and then visit "
+        "an attacker's page, a hidden form there can post a transfer to the "
+        "bank, and your session goes with it. The bank sees a request that "
+        "looks like yours. Two defenses stop it. A CSRF token is a secret "
+        "that the real site puts in its own forms and checks when they come "
+        "back, and the attacker's page cannot know it. A SameSite cookie, "
+        "explained in the lesson on sessions, is not sent with requests from "
+        "other sites, so the forged request arrives with no session."
     )
 
 
 TAKEAWAY = (
-    "Protect every state changing request with a CSRF token or SameSite cookies, "
-    "and never let a plain GET change state. If a request can act as the user, make "
-    "sure it truly came from your own site."
+    "Protect every request that changes something with a CSRF token or "
+    "SameSite cookies, and never let a plain GET change anything."
 )

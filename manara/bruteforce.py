@@ -52,19 +52,19 @@ def simulate_pin(secret: str, lockout_after: Optional[int] = None,
 
 def explain() -> str:
     return (
-        "A brute force attack simply tries every possibility. Whether that is "
-        "hopeless or trivial depends on two numbers: how many possibilities there "
-        "are, and how many the attacker can try each second. A four digit PIN is "
-        "only ten thousand possibilities, which falls in minutes if guessing is "
-        "unlimited. Rate limiting changes the second number. If the system "
-        "refuses further tries for several minutes after a few wrong ones, the "
-        "same PIN now takes days to work through, a six digit one takes years, "
-        "and the attacker is loud while trying. This is why a short secret can "
-        "still be safe behind a lockout, and why a long secret is safer still."
+        "A brute force attack tries every possibility. Whether that is "
+        "hopeless or easy depends on two numbers: how many possibilities "
+        "there are, and how many the attacker can try each second. A "
+        "four-digit PIN has only ten thousand, and it falls in minutes when "
+        "nothing limits the guessing. Rate limiting changes the second "
+        "number. If the system refuses further tries for some minutes after "
+        "a few wrong ones, the same PIN takes days and a six-digit one takes "
+        "years, and every lock on the way is an alarm."
     )
 
 
 TAKEAWAY = (
-    "Limit and slow failed attempts, and lock out after a few. Rate limiting can "
-    "make even a short secret impractical to guess, and it makes attacks visible."
+    "Slow down failed tries, and lock the account after a few. Even a short "
+    "secret then becomes impractical to guess, and the attack shows up in "
+    "the logs."
 )

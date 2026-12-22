@@ -1,6 +1,6 @@
-"""The logic behind the cross site scripting lesson.
+"""The logic behind the cross-site scripting lesson.
 
-Cross site scripting is the sibling of SQL injection: instead of input breaking
+Cross-site scripting is the sibling of SQL injection: instead of input breaking
 into a database query, input breaks into the HTML of a page and runs as script.
 This module shows the danger without ever running anything. It inspects a comment
 and reports whether a vulnerable page would execute it, and shows the escaped,
@@ -65,22 +65,23 @@ SAMPLES = [
 
 def explain() -> str:
     return (
-        "Cross site scripting is SQL injection's sibling. There, input broke into "
-        "a database query; here, input breaks into the HTML of a page. When a site "
-        "takes something a user typed, a comment, a name, a search term, and drops "
-        "it into the page without escaping, any markup in it becomes part of the "
-        "page. A comment containing a script tag or an event handler then runs in "
-        "every visitor's browser, where it can read their session cookie or act as "
-        "them. The fix is the same shape as before: treat input as data. Escape it "
-        "for the place it is going so that a script tag becomes the visible text of "
-        "a script tag and never executes. A Content Security Policy and an HttpOnly "
-        "cookie, which have lessons of their own further on, stand behind that as a "
-        "second line."
+        "Cross-site scripting is the same mistake as SQL injection in "
+        "another place: there the input broke into a database query, here it "
+        "breaks into the HTML of a page. When a site takes something a "
+        "visitor typed, such as a comment, a name, or a search term, and "
+        "puts it into the page without escaping, any markup in it becomes "
+        "part of the page. A comment with a script tag or an event handler "
+        "in it then runs in the browser of every visitor, where it can read "
+        "their session cookie or act as them. The fix follows the same idea: "
+        "treat input as data. Escape it for the place it is going to, so "
+        "that a script tag is shown as text and never runs. A Content "
+        "Security Policy and an HttpOnly cookie, which have lessons of their "
+        "own further on, are the second line behind that."
     )
 
 
 TAKEAWAY = (
-    "Escape output for its context, or use a framework that does it by default, so "
-    "user input is never treated as markup. Add a Content Security Policy and "
-    "HttpOnly cookies as defense in depth."
+    "Escape output for the place it goes to, or use a framework that does it "
+    "by default. Add a Content Security Policy and HttpOnly cookies as a "
+    "second line of defense."
 )

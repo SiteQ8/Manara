@@ -1,4 +1,4 @@
-"""The manara command line: a hands on version of each lesson in the terminal."""
+"""The manara command line: a hands-on version of each lesson in the terminal."""
 from __future__ import annotations
 
 import argparse
@@ -47,7 +47,7 @@ def _header(lesson, c):
 
 
 def _footer(lesson, c):
-    print(f"\n{c['g']}Takeaway:{c['x']} {_wrap(lesson.takeaway)}\n")
+    print(f"\n{c['g']}What to remember{c['x']}\n{_wrap(lesson.takeaway)}\n")
 
 
 def _demo_hashing(c):
@@ -58,12 +58,12 @@ def _demo_hashing(c):
     print(f"They hash to the same value, so cracking one cracks both.\n")
     target = hashing.digest(pw)
     res = hashing.dictionary_attack(target)
-    print(f"Running a {res['wordlist_size']} word list against the unsalted hash...")
+    print(f"Trying a list of {res['wordlist_size']} words against the unsalted hash...")
     print(f"  {c['r']}found in {res['attempts']} tries: {res['found']}{c['x']}\n")
     salt = "a1b2c3d4"
     salted = hashing.salted_digest(pw, salt)
     res2 = hashing.dictionary_attack(salted, salt=None)
-    print(f"Now with a per user salt the attacker does not have:")
+    print(f"Now with a per-user salt the attacker does not have:")
     print(f"  salted hash = {c['d']}{salted}{c['x']}")
     print(f"  same word list against it: {c['g']}{res2['found'] or 'nothing found'}{c['x']}")
 
@@ -160,11 +160,10 @@ def _demo_headers(c):
 
 def _demo_bruteforce(c):
     r = bruteforce.simulate_pin("7391", lockout_after=3, lockout_seconds=300, online_guesses_per_second=10)
-    print(f"  A 4 digit PIN is {r['space']} possibilities.")
-    print(f"  Guessing in order found it in {r['tries']} tries.")
-    print(f"  With no limit, at 10 guesses per second: {c['r']}about {r['seconds_no_limit'] / 60:.0f} minutes{c['x']}")
-    lock_days = r['seconds_with_lockout'] / 86400
-    print(f"  With a lockout every 3 tries for 5 minutes: {c['g']}about {lock_days:.0f} days{c['x']}")
+    print(f"  A 4-digit PIN has {r['space']:,} possibilities.")
+    print(f"  Guessing in order found it in {r['tries']:,} tries.")
+    print(f"  With no limit, at 10 guesses per second: {c['r']}{entropy.human_time(r['seconds_no_limit'])}{c['x']}")
+    print(f"  With a lock of 5 minutes after every 3 wrong tries: {c['g']}{entropy.human_time(r['seconds_with_lockout'])}{c['x']}")
 
 
 def _demo_sessions(c):
@@ -196,10 +195,10 @@ def _demo_tls(c):
 def _demo_traffic(c):
     from . import traffic as TR
     res = TR.detect_port_scan(TR.SAMPLE_LOG)
-    print(f"  Reading a {len(TR.SAMPLE_LOG)} line connection log, grouped by source:\n")
+    print(f"  A connection log of {len(TR.SAMPLE_LOG)} lines, grouped by source:\n")
     for row in res["rows"][:6]:
         mark = c['r'] + " <- scanning" + c['x'] if row["distinct_ports"] >= res["threshold"] else ""
-        print(f"      {row['source']:<12} {row['distinct_ports']:>2} distinct ports{mark}")
+        print(f"      {row['source']:<12} {row['distinct_ports']:>2} {'port' if row['distinct_ports'] == 1 else 'different ports'}{mark}")
     for s in res["scanners"]:
         print(f"\n  {c['r']}Port scan from {s['source']}{c['x']}: {s['distinct_ports']} ports on {s['target']}")
         print(f"      sample ports {c['d']}{s['sample_ports']}{c['x']}")
@@ -258,7 +257,7 @@ def _parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--no-color", action="store_true", help="Plain text without colors.")
     p = argparse.ArgumentParser(prog="manara", parents=[common],
-                                description="Learn cybersecurity by doing. Short hands on lessons, each with the defensive takeaway.")
+                                description="Learn cybersecurity by doing. Short hands-on lessons, each ending with the habit that protects you.")
     sub = p.add_subparsers(dest="command")
     sub.add_parser("list", help="List the lessons.", parents=[common])
     lp = sub.add_parser("learn", help="Work through a lesson in the terminal.", parents=[common])

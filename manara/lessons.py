@@ -1,7 +1,7 @@
 """The catalog of lessons.
 
 Each lesson pairs a short explanation and a defensive takeaway from a topic
-module with a title and a one line summary. The order is a suggested path from
+module with a title and a one-line summary. The order is a suggested path from
 the most fundamental idea to the more applied ones.
 """
 from __future__ import annotations
@@ -31,40 +31,44 @@ class Lesson:
 
 LESSONS: List[Lesson] = [
     Lesson("hashing", "Hashing and passwords",
-           "Why storing a hash helps, why the same password hashing the same way hurts, and what salt fixes.",
+           "Why a site keeps a hash of your password, why the same password "
+           "always gives the same hash, and what a salt changes.",
            hashing),
-    Lesson("strength", "How strong is a password",
-           "Measure a password in bits of entropy and see why length beats complexity.",
+    Lesson("strength", "The strength of a password",
+           "Measure a password in bits, and see why length counts for more than symbols.",
            entropy),
     Lesson("bruteforce", "Brute force and rate limiting",
-           "Turn a secret and a guess rate into a time, then watch a lockout change it.",
+           "Work out how long a PIN holds against somebody who guesses, then "
+           "add a lock and see the answer change.",
            bruteforce),
     Lesson("encoding", "Encoding is not encryption",
-           "base64, Caesar, and XOR all reverse without a secret, so they hide nothing.",
+           "Base64, a Caesar shift, and XOR can all be undone without a secret, so they hide nothing.",
            encoding),
     Lesson("phish", "Spot the phish",
-           "Read a link the way an attacker hopes you will not, and find where it really goes.",
+           "Find the part of a link that says where it really goes, whatever is written around it.",
            phishing),
     Lesson("sqli", "SQL injection, safely",
-           "See why building a query from input is dangerous, and why parameters end it.",
+           "See what happens when a query is built from what a visitor "
+           "types, and how parameters stop it.",
            sqli),
-    Lesson("xss", "Cross site scripting",
-           "Watch a comment break into a page and run, then watch escaping turn it into plain text.",
+    Lesson("xss", "Cross-site scripting",
+           "Watch a comment break into a page and run, then see escaping turn it into plain text.",
            xss),
-    Lesson("csrf", "Cross site request forgery",
+    Lesson("csrf", "Cross-site request forgery",
            "See how a hidden form on another site can act as you, and the two defenses that stop it.",
            csrf),
     Lesson("sessions", "Cookies and sessions",
-           "A session cookie is a key. Toggle its flags and see which attacks open and close.",
+           "A session cookie works like a key. Set its flags one by one and "
+           "see which attacks they stop.",
            sessions),
     Lesson("headers", "Security headers",
-           "Flip the browser security headers and see which attack each one blocks.",
+           "Turn on the security headers one by one and see which attack each of them blocks.",
            headers),
     Lesson("tls", "TLS and certificates",
            "See the three checks a browser runs on a certificate, and why each warning appears.",
            tlscert),
     Lesson("traffic", "Reading traffic",
-           "Spot a port scan in a connection log by hand, the idea at the heart of NetHawk.",
+           "Find a port scan in a connection log by hand, the way NetHawk finds one in a capture.",
            traffic),
 ]
 

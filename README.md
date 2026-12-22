@@ -20,16 +20,16 @@ Manara (منارة is Arabic for a lighthouse) is twelve short security lessons 
 | | Lesson | What you do in it |
 | --- | --- | --- |
 | 1 | Hashing and passwords | Type a password, see its hash and crack it with a short word list, then add a salt and see the same list fail |
-| 2 | How strong is a password | Compare a short clever password with a long plain one, in bits and in time |
+| 2 | The strength of a password | Compare a short clever password with a long plain one, in bits and in time |
 | 3 | Brute force and rate limiting | Let an attacker guess a PIN, then lock the account after three wrong tries, and 12 minutes become 8 days |
 | 4 | Encoding is not encryption | Scramble a text with base64, a Caesar shift and XOR, and undo each one without a secret |
 | 5 | Spot the phish | Type a link and see the part of it that says where it really goes |
 | 6 | SQL injection, safely | Break into a pretend login, then let it use parameters and try again |
-| 7 | Cross site scripting | Post a comment with a script in it, then let the site escape it |
-| 8 | Cross site request forgery | Send a bank transfer from somebody else's page, then stop it with a token or a SameSite cookie |
+| 7 | Cross-site scripting | Post a comment with a script in it, then let the site escape it |
+| 8 | Cross-site request forgery | Send a bank transfer from somebody else's page, then stop it with a token or a SameSite cookie |
 | 9 | Cookies and sessions | Set HttpOnly, Secure and SameSite on a cookie and see which attack each one stops |
 | 10 | Security headers | Turn on five headers one by one and read what each of them closes |
-| 11 | TLS and certificates | Run three checks on a valid, an expired, a wrongly named and a self signed certificate |
+| 11 | TLS and certificates | Run three checks on a valid, an expired, a wrongly named and a self-signed certificate |
 | 12 | Reading traffic | Find the port scan in a short connection log |
 
 A lesson ends with one or two questions, and a quiz of 17 questions covers them all. The browser remembers which lessons you finished, and nothing you type leaves it.
@@ -66,7 +66,7 @@ There is no real attack and no live target in it. Try what you learn only on sys
 python3 -m unittest discover -s tests
 ```
 
-They cover the Python side. The browser has its own copy of the same logic in `docs/app/lessons.js`, so a correction goes into both.
+They cover the Python side. The browser has its own copy of the lessons in `docs/app/lessons.js`, so a correction goes into both, and one of the tests fails when the words of the two differ.
 
 <!-- about -->
 ## The author and the book
