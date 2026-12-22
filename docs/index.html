@@ -1,35 +1,133 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manara: learn cybersecurity by doing</title>
-<meta name="description" content="Short hands on cybersecurity lessons you complete in your browser, each ending with the defensive takeaway. Nothing is uploaded.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manara</title>
+<meta name="description" content="Twelve short security lessons in the browser. Each one explains an idea, gives you something to try and ends with the habit that protects you.">
+<meta name="author" content="Ali AlEnezi">
+<link rel="canonical" href="https://siteq8.github.io/Manara/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manara: learn security by trying it yourself">
+<meta property="og:description" content="Twelve short lessons in the browser. Each one explains an idea, gives you something to try and ends with the habit that protects you.">
+<meta property="og:url" content="https://siteq8.github.io/Manara/">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
 <link rel="stylesheet" href="app/styles.css">
+<meta property="og:image" content="https://siteq8.github.io/Manara/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <div class="brand">
-      <svg class="beacon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="13" y="12" width="6" height="15" rx="1" fill="#e9edf4"/>
-        <path d="M13 12 L19 12 L18 27 L14 27 Z" fill="#cbd3e0"/>
-        <rect x="12" y="9" width="8" height="4" rx="1" fill="#39d0c8"/>
-        <circle cx="16" cy="7" r="3" fill="#ffc857"/>
-        <path d="M16 7 L30 2 L30 5 Z" fill="#ffc857" opacity="0.55"/>
-        <path d="M16 7 L2 2 L2 5 Z" fill="#ffc857" opacity="0.55"/>
-        <path d="M16 7 L30 9 L30 12 Z" fill="#ffc857" opacity="0.3"/>
-        <path d="M16 7 L2 9 L2 12 Z" fill="#ffc857" opacity="0.3"/>
-      </svg>
-      <h1>Manara</h1><span class="ver" id="ver"></span>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="wrap bar">
+  <a class="brand" href="#"><img src="about/mark.svg" width="44" height="44" alt="">Manara</a>
+  <nav class="links" aria-label="Main">
+    <a href="#lessons">Lessons</a>
+    <a href="#quiz">Quiz</a>
+    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+    <a href="https://github.com/SiteQ8/Manara">GitHub</a>
+    <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+  </nav>
+</header>
+
+<main id="main">
+  <div id="home-view">
+    <section class="light">
+      <div class="wrap">
+        <div>
+          <h1>Learn security by trying it yourself</h1>
+          <p class="lead">Twelve short lessons. Each one explains an idea, gives you something to try, and ends with the habit that protects you.</p>
+          <p class="row"><a class="btn first" id="begin" href="#hashing">Start with lesson 1</a></p>
+        </div>
+        <div class="try" id="try"><h2>Where does this link really go?</h2></div>
+      </div>
+    </section>
+    <div class="wrap">
+      <section class="part">
+        <h2>The lessons</h2>
+        <p class="lead" id="progress"></p>
+        <ol class="lessons" id="lessons"></ol>
+        <p class="row"><a class="btn" href="#quiz">Take the quiz on all of them</a></p>
+      </section>
+      <section class="part halves" id="offline">
+        <div>
+          <h2>In a terminal, with no network</h2>
+          <p class="lead">The same lessons run on the command line with Python 3.9 or later and nothing else, which suits a classroom that is cut off from the internet.</p>
+        </div>
+<pre>git clone https://github.com/SiteQ8/Manara.git
+cd Manara
+python3 -m manara list
+python3 -m manara learn phish
+python3 -m manara quiz
+python3 -m manara serve --open</pre>
+      </section>
+      <section class="part" id="limits">
+        <h2>What is simplified</h2>
+        <ul class="plainlist">
+          <li>The login that you break into is a small imitation of a database, made for this one lesson.</li>
+          <li>The strength of a password is counted letter by letter. Four words picked from a list of 2,048 are worth 44 bits, not the 165 that the lesson shows.</li>
+          <li>The PIN is guessed in order, from 0000. A real attacker begins with 1234 and with years of birth.</li>
+          <li>Some browsers treat a cookie with no SameSite flag as Lax, so the forged transfer in the lesson fails in them.</li>
+          <li>A browser checks more of a certificate than the three points in the lesson, such as the whole chain and whether it was withdrawn.</li>
+          <li>Finding the real domain covers the common country endings, such as .com.kw and .gov.sa. The full list of endings has thousands.</li>
+        </ul>
+      </section>
     </div>
-    <a class="btn" href="https://github.com/SiteQ8/Manara" style="text-decoration:none">GitHub</a>
   </div>
-  <p class="tag">Learn cybersecurity by doing. Each lesson pairs a short, plain explanation with a small exercise you work through yourself, and ends with the defensive takeaway. Pick one to begin.</p>
-  <div class="safe-note">Everything here is sandboxed and runs entirely in your browser. Nothing you type is uploaded, and there is no real attack tooling or live target anywhere in it. The point is to understand how something works so you can defend against it.</div>
-  <div id="app"></div>
-  <p class="foot">Manara means lighthouse, a guiding light. Built as an open learning tool. <a href="https://github.com/SiteQ8/Manara">Source on GitHub</a>.</p>
-</div>
+
+  <div id="lesson-view" class="wrap study" hidden>
+    <nav aria-label="The lessons"><ol id="index"></ol></nav>
+    <article id="lesson-page"></article>
+  </div>
+
+  <div id="quiz-view" class="wrap narrow" hidden>
+    <h1>The quiz</h1>
+    <p class="lead" id="score" aria-live="polite"></p>
+    <div id="quiz-list"></div>
+    <p class="row"><button type="button" class="btn" id="again">Start over</button> <a class="btn" href="#lessons">Back to the lessons</a></p>
+  </div>
+  <noscript><p class="wrap lead">The exercises need JavaScript. The same lessons run in a terminal, as the README on GitHub explains.</p></noscript>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Manara is by Ali AlEnezi, under the MIT licence. The name is Arabic, <span lang="ar" dir="rtl">منارة</span>, for a lighthouse.</p>
+    <p><a href="https://github.com/SiteQ8/Manara">Code on GitHub</a></p>
+  </div>
+</footer>
 <script src="app/lessons.js"></script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">منارة عمل مستقل لعلي العنزي أعد للتعليم، وكل ما فيه محاكاة تجري في متصفحك ولا يتصل بأي موقع آخر، فلا تجرب ما تتعلمه إلا على أنظمة تملكها أو معك إذن مكتوب باختبارها، ولا تكتب في التمارين كلمة مرور تستخدمها فعلا.</span><span data-l="en" lang="en" dir="ltr">Manara is independent work by Ali AlEnezi, made for teaching. Everything in it is an imitation that runs in your browser and contacts no other site. Try what you learn only on systems you own or have written permission to test, and do not type a password you really use.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+      <button type="button" class="sq-text" data-sq-lang><span data-l="ar" lang="ar" dir="rtl">English</span><span data-l="en" lang="en" dir="ltr">العربية</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#try" hidden><h2><span data-l="ar" lang="ar" dir="rtl">تمرين تبدأ به</span><span data-l="en" lang="en" dir="ltr">An exercise to begin with</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب رابطا أو اختر واحدا، فيقع الضوء على النطاق الذي يذهب إليه فعلا.</span><span data-l="en" lang="en" dir="ltr">Type a link or choose one, and the light falls on the domain it really goes to.</span></p></div>
+      <div class="sq-step" data-at="#lessons" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الدروس</span><span data-l="en" lang="en" dir="ltr">The lessons</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هي 12 درسا يبنى بعضها على بعض، ويتذكر المتصفح ما أنهيته منها.</span><span data-l="en" lang="en" dir="ltr">There are twelve and they build on each other. The browser remembers the ones you finish.</span></p></div>
+      <div class="sq-step" data-at=".links a[href=&quot;#quiz&quot;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الاختبار</span><span data-l="en" lang="en" dir="ltr">The quiz</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أسئلة على الدروس كلها، ومع كل إجابة شرح لسببها.</span><span data-l="en" lang="en" dir="ltr">Questions on all the lessons, each answered with the reason.</span></p></div>
+      <div class="sq-step" data-at="#offline" hidden><h2><span data-l="ar" lang="ar" dir="rtl">بلا اتصال</span><span data-l="en" lang="en" dir="ltr">With no network</span></h2><p><span data-l="ar" lang="ar" dir="rtl">الدروس نفسها تعمل من سطر الأوامر، وهذا يناسب قاعة تدريب معزولة عن الإنترنت.</span><span data-l="en" lang="en" dir="ltr">The same lessons run on the command line, which suits a training room that is off the internet.</span></p></div>
+      <div class="sq-step" data-at="#limits" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ما بسط في الدروس</span><span data-l="en" lang="en" dir="ltr">What is simplified</span></h2><p><span data-l="ar" lang="ar" dir="rtl">نقاط أسهل في الدرس مما هي عليه في الواقع، فاقرأها إذا كنت تدرس بها غيرك.</span><span data-l="en" lang="en" dir="ltr">Points that are easier here than in real life. Read them if you teach with these lessons.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="manara-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>

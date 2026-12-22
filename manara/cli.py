@@ -79,10 +79,10 @@ def _demo_strength(c):
 
 def _demo_phish(c):
     for url in ["https://www.paypal.com/account",
-                "http://paypal.com.secure-login.ru/verify",
+                "http://paypal.com.secure-login.example/verify",
                 "https://paypa1.com/login",
                 "https://ebank.example.com.kw/login",
-                "http://example.com.kw.renew-id.info/login",
+                "http://example.com.kw.renew-id.example/login",
                 "http://user@192.168.0.5/reset"]:
         r = phishing.analyze(url)
         col = c['r'] if r['verdict'] == "suspicious" else c['g']

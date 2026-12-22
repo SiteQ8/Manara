@@ -56,9 +56,9 @@ class TestPhishing(unittest.TestCase):
         self.assertEqual(r["registered_domain"], "paypal.com")
 
     def test_brand_in_subdomain_flagged(self):
-        r = phishing.analyze("http://paypal.com.secure-login.ru/verify")
+        r = phishing.analyze("http://paypal.com.secure-login.example/verify")
         self.assertEqual(r["verdict"], "suspicious")
-        self.assertEqual(r["registered_domain"], "secure-login.ru")
+        self.assertEqual(r["registered_domain"], "secure-login.example")
 
     def test_at_trick_flagged(self):
         r = phishing.analyze("http://paypal.com@evil.example/login")
@@ -73,20 +73,20 @@ class TestPhishing(unittest.TestCase):
     def test_country_endings_keep_their_owner(self):
         for host, owner in {"www.example.gov.kw": "example.gov.kw", "ebank.example.com.sa": "example.com.sa",
                             "example.co.uk": "example.co.uk", "example.com": "example.com",
-                            "example.com.kw.renew-id.info": "renew-id.info"}.items():
+                            "example.com.kw.renew-id.example": "renew-id.example"}.items():
             self.assertEqual(phishing.analyze("https://" + host + "/")["registered_domain"], owner)
         self.assertEqual(phishing.analyze("https://www.example.com.kw/")["signals"], [])
 
     def test_a_whole_address_in_front_is_flagged(self):
-        r = phishing.analyze("https://example.com.kw.renew-id.info/login")
+        r = phishing.analyze("https://example.com.kw.renew-id.example/login")
         self.assertEqual(r["verdict"], "suspicious")
         self.assertEqual(phishing.analyze("https://ebank.example.com.kw/login")["signals"], [])
 
     def test_reads_the_address_as_a_browser_does(self):
         self.assertEqual(phishing.analyze("http://192.168.0.5/reset")["registered_domain"], "192.168.0.5")
-        self.assertEqual(phishing.analyze("https://renew-id.info?next=@example.com")["signals"], [])
-        self.assertEqual(phishing.analyze("https://example.com\\@renew-id.info/")["registered_domain"], "example.com")
-        self.assertEqual(phishing.analyze("https://a@b@renew-id.info/")["registered_domain"], "renew-id.info")
+        self.assertEqual(phishing.analyze("https://renew-id.example?next=@example.com")["signals"], [])
+        self.assertEqual(phishing.analyze("https://example.com\\@renew-id.example/")["registered_domain"], "example.com")
+        self.assertEqual(phishing.analyze("https://a@b@renew-id.example/")["registered_domain"], "renew-id.example")
 
     def test_lookalike_digit(self):
         r = phishing.analyze("https://paypa1.com/login")

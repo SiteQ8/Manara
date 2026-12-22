@@ -1,80 +1,117 @@
-<div align="center">
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="Manara">
+  </picture>
+</p>
+<!-- /logo -->
 
 # Manara
 
-### Learn cybersecurity by doing
+Manara (منارة is Arabic for a lighthouse) is twelve short security lessons for people who are starting out. Each one explains an idea in plain words, gives you something to try in the browser, and ends with the habit that protects you.
 
-Manara is a set of short, hands on lessons. Each one pairs a plain English explanation of a core security idea with a small exercise you work through yourself, right in the browser, and ends with the defensive takeaway. You type a password and watch it get cracked, read a phishing link apart, break a login with an injection and then watch parameters shut it down. Nothing to read passively.
+**[Open the lessons](https://siteq8.github.io/Manara/)**
 
-![License](https://img.shields.io/badge/license-MIT-3ecf8e?style=flat-square)
-![Zero dependencies](https://img.shields.io/badge/dependencies-none-ffc857?style=flat-square)
-![Python](https://img.shields.io/badge/python-3.9%2B-39d0c8?style=flat-square)
-[![Live demo](https://img.shields.io/badge/live%20demo-online-3ecf8e?style=flat-square)](https://siteq8.github.io/Manara/)
-
-**[Start learning in your browser](https://siteq8.github.io/Manara/)** (no install, nothing is uploaded)
-
-<br>
-
-<img src="docs/screenshot_xss.png" width="820" alt="The cross site scripting lesson showing what a vulnerable page would run" />
-
-</div>
-
-## Learn by doing, safely
-
-Everything in Manara is sandboxed and runs entirely in your browser or on your own machine. There is no real attack tooling and no live target anywhere in it. The whole point is the way security is taught properly: understand how something works so you can defend against it. Every lesson ends by turning that understanding into a concrete defensive habit.
+![The SQL injection lesson: a pretend login, the query that ran and what it let in](docs/screenshots/sql-injection.png)
 
 ## The lessons
 
-A short path from the fundamentals to the more applied. Your progress is saved in your browser as you go, so you can work through it over time.
+| | Lesson | What you do in it |
+| --- | --- | --- |
+| 1 | Hashing and passwords | Type a password, see its hash and crack it with a short word list, then add a salt and see the same list fail |
+| 2 | How strong is a password | Compare a short clever password with a long plain one, in bits and in time |
+| 3 | Brute force and rate limiting | Let an attacker guess a PIN, then lock the account after three wrong tries, and 12 minutes become 8 days |
+| 4 | Encoding is not encryption | Scramble a text with base64, a Caesar shift and XOR, and undo each one without a secret |
+| 5 | Spot the phish | Type a link and see the part of it that says where it really goes |
+| 6 | SQL injection, safely | Break into a pretend login, then let it use parameters and try again |
+| 7 | Cross site scripting | Post a comment with a script in it, then let the site escape it |
+| 8 | Cross site request forgery | Send a bank transfer from somebody else's page, then stop it with a token or a SameSite cookie |
+| 9 | Cookies and sessions | Set HttpOnly, Secure and SameSite on a cookie and see which attack each one stops |
+| 10 | Security headers | Turn on five headers one by one and read what each of them closes |
+| 11 | TLS and certificates | Run three checks on a valid, an expired, a wrongly named and a self signed certificate |
+| 12 | Reading traffic | Find the port scan in a short connection log |
 
-1. **Hashing and passwords.** Type a password, watch it hash, and see that two identical passwords hash the same way. Then run a wordlist against it and watch a common password fall in a few tries, add a salt, and watch the same wordlist come up empty.
-2. **How strong is a password.** Build a password and see its entropy in bits and an honest estimate of time to crack, and watch a long passphrase beat a short scramble of symbols.
-3. **Brute force and rate limiting.** Pick a PIN and let an attacker guess it, then turn on a lockout and watch seconds become years.
-4. **Encoding is not encryption.** base64, a Caesar shift, and XOR with a key, each reversed in front of you with no secret at all, so it is clear why none of them keeps anything secret.
-5. **Spot the phish.** Paste a link and find where it really goes. The lesson names the tricks: a brand in the subdomain, a lookalike with a digit for a letter, the text before an @ sign, a raw IP address.
-6. **SQL injection, safely.** A pretend login over a tiny table. Enter the classic injection as the password and watch it leak every user, then switch to a parameterized query and watch the same input become harmless data.
-7. **Cross site scripting.** Post a comment to a guestbook and watch a script inside it run in a vulnerable page, then switch on escaping and watch the same comment turn into plain text. The danger is shown safely, never executed.
-8. **Cross site request forgery.** Watch a hidden form on an attacker's page make your bank transfer money using your own logged in session, then turn on a CSRF token or a SameSite cookie and watch the forged request get refused. The third of the web attack trio.
-9. **Cookies and sessions.** A session cookie is a key: whoever holds it is you. Toggle HttpOnly, Secure, and SameSite and see exactly which attack each one opens or closes.
-10. **Security headers.** Toggle each browser security header on an imaginary response and see the protection climb and which attack each one closes off.
-11. **TLS and certificates.** Inspect a certificate the way a browser does. Run the three checks against a valid, expired, wrong host, and self signed certificate, and see why each warning appears.
-12. **Reading traffic.** Spot a port scan in a small connection log by grouping it by source and counting the spread. This is the idea at the heart of NetHawk, done by hand.
+A lesson ends with one or two questions, and a quiz of 17 questions covers them all. The browser remembers which lessons you finished, and nothing you type leaves it.
 
-Every lesson ends with a quick check, one or two questions on what you just saw. When you have worked through them all, a full **quiz** tests your understanding across every lesson, with an explanation after each answer.
+## In a terminal
 
-## Two ways to use it
-
-**In the browser.** Open [the live demo](https://siteq8.github.io/Manara/) and pick a lesson. Everything runs client side, and your progress is remembered on your device.
-
-**In the terminal.** The same lessons run offline as a zero dependency Python tool:
+The same lessons run with Python 3.9 or later and nothing else, so they suit a classroom with no internet:
 
 ```bash
 git clone https://github.com/SiteQ8/Manara.git
 cd Manara
-python -m manara list
-python -m manara learn hashing
-python -m manara learn traffic
-python -m manara quiz           # test your understanding in the terminal
-python -m manara serve          # opens the browser lessons locally
+python3 -m manara list
+python3 -m manara learn phish
+python3 -m manara quiz
+python3 -m manara serve --open
 ```
 
-Or install it:
+`serve` puts the browser lessons on http://127.0.0.1:8100. It needs the clone, because the pages are not in the installed package. The other commands also work after `pipx install git+https://github.com/SiteQ8/Manara.git`, for example `manara learn phish`.
+
+## What is simplified
+
+- The login that you break into is a small imitation of a database, made for this one lesson.
+- The strength of a password is counted letter by letter. Four words picked from a list of 2,048 are worth 44 bits, not the 165 that the lesson shows.
+- The PIN is guessed in order, from 0000. A real attacker begins with 1234 and with years of birth.
+- Some browsers treat a cookie with no SameSite flag as Lax, so the forged transfer in the lesson fails in them.
+- A browser checks more of a certificate than the three points in the lesson, such as the whole chain and whether it was withdrawn.
+- Finding the real domain covers the common country endings, such as `.com.kw` and `.gov.sa`. The full list of endings has thousands.
+
+There is no real attack and no live target in it. Try what you learn only on systems you own or have written permission to test.
+
+## Tests
 
 ```bash
-pipx install git+https://github.com/SiteQ8/Manara.git
-manara learn phish
+python3 -m unittest discover -s tests
 ```
 
-Because it uses only the standard library, `python -m manara` works with nothing installed at all.
+They cover the Python side. The browser has its own copy of the same logic in `docs/app/lessons.js`, so a correction goes into both.
 
-## Why the name
+<!-- about -->
+## The author and the book
 
-Manara is the Arabic word for lighthouse, a guiding light that helps you find your way and keeps you off the rocks. That is the idea here: a clear, steady place to learn the fundamentals of keeping systems safe.
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-## Honest scope
+Manara is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Manara teaches fundamentals through faithful but simplified models. The SQL injection lesson runs a tiny simulated query evaluator, not a real database engine. The crack time estimates assume the attacker knows the shape of the password, which is the safe way to think but not the only one. The certificate lesson checks validity, hostname, and issuer against a small trusted list, which is the core of what a browser does but not the whole of chain building and revocation. The traffic lesson reads a handful of connections to make the port scan pattern visible, where a real tool like NetHawk works over full captures. The lessons are a foundation, not a complete curriculum, and they are defensive throughout. Practice only on systems you own or are authorized to test.
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When people who try a lesson keep stumbling at one step, the step is explained again in the lesson first, and the matching example in the book is then rewritten. It adds:
+
+- A four digit PIN against somebody who guesses, first with no lock on the account and then with one (chapter 6, Identity, Access and National Digital Identity)
+- Two people with one password and one hash, and what a salt changes (chapter 7, Cryptography and Trust Infrastructure)
+- Three attacks on a website that students try and then stop: SQL injection, cross site scripting and forged requests (chapter 9, Application Security and Open Banking)
+- Where a link really goes: how to read an address from its end, also when it ends in com.kw or gov.sa (chapter 21, People, Culture and Workforce)
+
+The [About page](https://siteq8.github.io/Manara/about/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+منارة 12 درسا قصيرا في أمن المعلومات لمن يبدأ، يشرح كل درس فكرة ثم يعطيك ما تجربه بيدك في المتصفح، وينتهي بالعادة التي تحميك.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+حين يتعثر من يجرب درسا في المنارة عند خطوة منه يعاد شرحها أولا في الدرس، ثم يعدل المثال المقابل لها في الكتاب.
+
+- كلمتا مرور متطابقتان وبصمة واحدة لهما، ثم ماذا يغير الملح العشوائي (الفصل 5، التشفير)
+- رمز من أربعة أرقام أمام من يخمنه، بلا قفل ثم مع قفل للحساب (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
+- ثلاث هجمات على موقع واحد يجربها الطالب ثم يوقفها: حقن SQL والبرمجة النصية عبر المواقع والطلبات المزورة (الفصل 9، أمن التطبيقات والتطوير الآمن)
+- أين يذهب الرابط فعلا: كيف يقرأ العنوان من آخره، حتى لو انتهى بـ com.kw أو gov.sa (الفصل 17، العنصر البشري والتوعية الأمنية)
+
+في [صفحة عن الأداة](https://siteq8.github.io/Manara/about/ar/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
+
+</div>
+<!-- /about -->
 
 ## License
 
-MIT.
+MIT, see [LICENSE](LICENSE).
