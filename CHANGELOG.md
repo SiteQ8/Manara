@@ -8,9 +8,11 @@
   the browser and in the terminal. A test compares them.
 - The terminal gives the time a PIN holds as the browser does: 12 minutes, or 8
   days with the lock.
-- The browser lessons are laid out again. The first page opens with an exercise,
-  every lesson keeps the list of the others beside it, and there is an About page
-  and a tour.
+- The browser lessons are laid out again, in navy and white, and they can be printed.
+  The first page opens with an exercise, the list of the lessons stays in view
+  beside each of them, and there is a tour.
+- The page about Manara has lesson 6 on it, to be done on the spot in Arabic or in
+  English, and a film of the same lesson.
 - Spot the phish finds the real domain under country endings such as .com.kw and
   .gov.sa. It used to stop at two labels and name com.kw itself. It also points out
   a whole address in front of the real one, reads a backslash and a question mark
@@ -24,7 +26,7 @@
   its valid certificate lasts one year, as real ones may.
 - `manara serve` opens the About page and refuses a path outside the pages.
 
-66 tests pass.
+69 tests pass.
 
 ## 0.3.0
 

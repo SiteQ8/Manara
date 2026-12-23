@@ -1,82 +1,52 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About Manara</title>
-<meta name="description" content="Manara is twelve short security lessons for people who are starting out. Each one explains an idea, gives you something to try in the browser and ends with the habit that protects you.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Manara | Security lessons you learn by trying</title>
+<meta name="description" content="Twelve short lessons on protecting yourself, each with something to try.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://siteq8.github.io/Manara/about/">
-<link rel="alternate" hreflang="en" href="https://siteq8.github.io/Manara/about/">
 <link rel="alternate" hreflang="ar" href="https://siteq8.github.io/Manara/about/ar/">
+<link rel="alternate" hreflang="en" href="https://siteq8.github.io/Manara/about/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About Manara">
-<meta property="og:description" content="Manara is twelve short security lessons for people who are starting out. Each one explains an idea, gives you something to try in the browser and ends with the habit that protects you.">
+<meta property="og:title" content="Manara | Security lessons you learn by trying">
+<meta property="og:description" content="Twelve short lessons on protecting yourself, each with something to try.">
 <meta property="og:url" content="https://siteq8.github.io/Manara/about/">
-<meta property="og:image" content="https://siteq8.github.io/Manara/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/Manara/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1b31">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="page.css">
+<script src="film.js" defer></script>
+<script src="copy.js" defer></script>
+<script src="manara-login.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../"><img src="mark.svg" width="44" height="44" alt=""><span>Manara</span></a>
-    <div class="ends">
-      <a class="lang" href="ar/" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../">Open the tool</a>
-    </div>
+<body class="f-guide">
+<a class="skip" href="#lesson">Skip to the lesson</a>
+<header class="bar"><div class="wrap"><a class="who" href="https://github.3li.info/">Tools by Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/Manara">Code</a><a href="ar/" lang="ar" hreflang="ar">العربية</a><a class="go" href="../">Open the lessons</a></nav></div></header>
+<main class="wrap book">
+  <div class="rail"><h1>Manara</h1><p class="ask">Twelve short security lessons for people who are starting out. In each one you try something in the browser, and you leave with a habit that protects you.</p><nav aria-label="On this page"><ul><li><a href="#lesson">One lesson in full</a></li><li><a href="#lessons">The lessons and what you do</a></li><li><a href="#start">How to begin</a></li><li><a href="#limits">What is simplified</a></li><li><a href="#book">In the book</a></li></ul></nav></div>
+  <div class="main"><figure class="film"><video src="flow.mp4" poster="flow.jpg" data-phone="flow-phone" width="1600" height="1088" loop muted playsinline preload="metadata" aria-label="Ten seconds of Manara: in lesson 6 a pretend login refuses a wrong password, is fooled by a line of text, and refuses the same line once it is repaired"></video><button type="button" hidden></button><figcaption>Lesson 6. The login refuses a wrong password and is then fooled by a line that is no password at all. Once the way it asks its database is repaired, it refuses the same line.</figcaption></figure>
+    <section class="s" id="lesson"><h2>One lesson in full: in without a password</h2><p>This is lesson 6. A pretend login stands in front of a table of three users. Type whatever you like and see the query that reaches the database. What you typed is underlined in it.</p><div class="login" data-say="{&quot;all&quot;: &quot;You are in without a password. The condition was true for every row of the table.&quot;, &quot;some&quot;: &quot;You are in. The condition was true for {rows}.&quot;, &quot;none&quot;: &quot;Refused. The condition was true for no row.&quot;, &quot;right&quot;: &quot;You are in as {u}. The name and the password are right.&quot;, &quot;apart&quot;: &quot;Refused. What you typed was compared with the password as it stands, and never became part of the command.&quot;, &quot;join&quot;: &quot; and &quot;}"><form action="#lesson"><fieldset disabled>
+      <label>User name<input type="text" name="u" dir="ltr" autocomplete="off" spellcheck="false" maxlength="60" value="admin"></label>
+      <label>Password<input type="text" name="p" dir="ltr" autocomplete="off" spellcheck="false" maxlength="60" value="&#x27; OR &#x27;1&#x27;=&#x27;1"></label>
+      <fieldset class="how"><legend>How the site builds its query</legend><label><input type="radio" name="how" value="paste" checked><span>It pastes in what you typed</span></label><label><input type="radio" name="how" value="safe"><span>It sends what you typed separately</span></label></fieldset>
+      <p class="pre"><span>Try</span><button type="button" data-p="1234">a wrong password</button><button type="button" data-p="&#x27; OR &#x27;1&#x27;=&#x27;1">the injection</button></p>
+    </fieldset></form><div class="say" aria-live="polite"><p class="soft">The query that arrived</p><pre class="q"><span>SELECT * FROM users WHERE username='</span><mark>admin</mark><span>' AND password='</span><mark>&#x27; OR &#x27;1&#x27;=&#x27;1</mark><span>'</span></pre><div class="vals" hidden><p class="soft">The values sent after it</p><pre></pre></div><p class="end bad">You are in without a password. The condition was true for every row of the table.</p></div></div><h3>How the database read that line</h3><p class="whole" aria-hidden="true">SELECT * FROM users WHERE username=&#x27;admin&#x27; AND password=&#x27;&#x27; OR &#x27;1&#x27;=&#x27;1&#x27;</p><div class="anat"><span class="w"><i>SELECT * FROM users WHERE </i><u></u><small>give me every row of the users table</small></span><span class="w"><i>username=&#x27;admin&#x27; AND password=&#x27;&#x27;</i><u></u><small>named admin with an empty password, and nobody is</small></span><span class="w"><i> OR </i><u></u><small>or</small></span><span class="w"><i>&#x27;1&#x27;=&#x27;1&#x27;</i><u></u><small>one equals one, which is always true</small></span></div><p>The <code>'</code> at the start of the line closed the place of the password, so whatever came after it became part of the command. Forbidding certain words does not help. The site has to send the query alone and the values after it. Then what a visitor types stays data, whatever it says.</p></section>
+    <section class="s" id="lessons"><h2>The lessons, and what you do in each</h2><p>They build on each other, so take them in this order.</p><div class="scroll"><table class="tab stack course"><thead><tr><th scope="col"></th><th scope="col">Lesson</th><th scope="col">What you do in it</th></tr></thead><tbody><tr><th scope="row">1</th><td data-h="Lesson"><a href="../#hashing">Hashing and passwords</a></td><td data-h="What you do in it">Type a password and see its hash, crack it with a short word list, then add a salt and see the same list fail</td></tr><tr><th scope="row">2</th><td data-h="Lesson"><a href="../#strength">The strength of a password</a></td><td data-h="What you do in it">Compare a short clever password with a long plain one, and see how long each holds</td></tr><tr><th scope="row">3</th><td data-h="Lesson"><a href="../#bruteforce">Brute force and rate limiting</a></td><td data-h="What you do in it">Let somebody guess a PIN, then lock the account after three wrong tries, and 12 minutes become 8 days</td></tr><tr><th scope="row">4</th><td data-h="Lesson"><a href="../#encoding">Encoding is not encryption</a></td><td data-h="What you do in it">Scramble a text in three ways, then bring it back with no secret and no key</td></tr><tr><th scope="row">5</th><td data-h="Lesson"><a href="../#phish">Spot the phish</a></td><td data-h="What you do in it">Type a link and see which part of it decides where it goes</td></tr><tr><th scope="row">6</th><td data-h="Lesson"><a href="../#sqli">SQL injection, safely</a></td><td data-h="What you do in it">What you have just tried, and then two questions about it</td></tr><tr><th scope="row">7</th><td data-h="Lesson"><a href="../#xss">Cross-site scripting</a></td><td data-h="What you do in it">Post a comment with a script in it, then have the site show it as text and not run it</td></tr><tr><th scope="row">8</th><td data-h="Lesson"><a href="../#csrf">Cross-site request forgery</a></td><td data-h="What you do in it">Send a transfer from somebody else’s page, then stop it with a secret token or a setting of the cookie</td></tr><tr><th scope="row">9</th><td data-h="Lesson"><a href="../#sessions">Cookies and sessions</a></td><td data-h="What you do in it">Set the three flags of a session cookie and see which attack each one stops</td></tr><tr><th scope="row">10</th><td data-h="Lesson"><a href="../#headers">Security headers</a></td><td data-h="What you do in it">Turn on five headers one by one and read what each of them closes</td></tr><tr><th scope="row">11</th><td data-h="Lesson"><a href="../#tls">TLS and certificates</a></td><td data-h="What you do in it">Check four certificates: a valid one, an expired one, one for another site and a self-signed one</td></tr><tr><th scope="row">12</th><td data-h="Lesson"><a href="../#traffic">Reading traffic</a></td><td data-h="What you do in it">Find the machine that is scanning ports in a short log</td></tr></tbody></table></div></section>
+    <section class="s" id="start"><h2>How to begin</h2><p>Open <a href="../#hashing">lesson 1</a> in your browser. There is no account to make, the browser remembers what you have finished, and a quiz of 17 questions at the end gives the reason for every answer.</p><p>In a training room with no internet the same lessons run on the command line, with Python 3.9 or later and nothing else.</p><div class="cmd has" data-done="Copied"><pre tabindex="0">git clone https://github.com/SiteQ8/Manara.git
+cd Manara
+python3 -m manara list
+python3 -m manara learn sqli
+python3 -m manara serve --open</pre><button type="button" hidden>Copy</button></div></section>
+    <section class="s" id="limits"><h2>What is simplified</h2><div class="xb0043e"><ul class="limits"><li>Everything in it is an imitation that runs in your browser. There is no real target, and nothing you type leaves the page.</li><li>The strength of a password is counted letter by letter. Four words picked from a list of 2,048 are worth 44 bits, not the 165 that the lesson shows.</li><li>A browser checks more of a certificate than the three points in the lesson, such as the chain of those who signed it and whether it was withdrawn.</li><li>The lessons are in English. The one on this page is in Arabic as well.</li></ul></div></section>
+    <section class="s" id="book"><h2>In the book</h2><p>The password and its salt go into the chapter on cryptography in my textbook, <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>. The PIN and its lock go into the one on identity, the three attacks on websites into application security, and reading a link into the chapter on people.</p></section>
   </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1>About <span class="name">Manara</span></h1>
-        <p class="lead">Manara is twelve short security lessons for people who are starting out. Each one explains an idea, gives you something to try in the browser and ends with the habit that protects you.</p>
-        <p class="lead">Its information is used to update Ali AlEnezi’s textbook, Cybersecurity in the Gulf.</p>
-        <p class="actions"><a class="btn" href="https://cyberingulf.3li.info/">The book’s website</a> <a class="textlink" href="https://gulfcyber.3li.info/">His Arabic reference book</a></p>
-      </div>
-      <div class="stage">
-        <a class="screen" href="../" tabindex="-1" aria-hidden="true"><img src="shot-en.webp" width="1200" height="750" alt=""></a>
-        <a class="books" href="https://cyberingulf.3li.info/"><img src="books-en.webp" width="800" height="674" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
-  <section class="adds" aria-labelledby="adds">
-    <div class="wrap">
-      <div class="adds-head"><h2 id="adds">What the tool adds to the book</h2><p>A step at which people keep stumbling needs a clearer explanation, in the lesson and in the matching example in the book.</p></div>
-      <div class="flow">
-      <p class="flow-h"><a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a></p>
-      <ul class="flow-adds"><li>A four-digit PIN against somebody who guesses, first with no lock on the account and then with one</li><li>Two people with one password and one hash, and what a salt changes</li><li>Three attacks on a website that students try and then stop: SQL injection, cross-site scripting and forged requests</li><li>Where a link really goes: how to read an address from its end, also when it ends in com.kw or gov.sa</li></ul>
-      <svg class="flow-lines" viewBox="0 0 100 23" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 2.88C48 2.88 52 5.5 100 5.5"/><path d="M0 8.62C48 8.62 52 6.5 100 6.5"/><path d="M0 14.38C48 14.38 52 8.5 100 8.5"/><path d="M0 20.12C48 20.12 52 20.5 100 20.5"/></svg>
-      <ol class="flow-toc n23"><li><span class="n">1</span> <span class="t">The Gulf as a Cyber Theatre</span></li><li><span class="n">2</span> <span class="t">Threat Actors and Landmark Incidents</span></li><li><span class="n">3</span> <span class="t">National Cybersecurity Governance</span></li><li><span class="n">4</span> <span class="t">Laws, Regulations, and Standards</span></li><li><span class="n">5</span> <span class="t">Principles of Security Engineering and Risk</span></li><li class="on"><span class="n">6</span> <span class="t">Identity, Access and National Digital Identity</span><ul class="own"><li>A four-digit PIN against somebody who guesses, first with no lock on the account and then with one</li></ul></li><li class="on"><span class="n">7</span> <span class="t">Cryptography and Trust Infrastructure</span><ul class="own"><li>Two people with one password and one hash, and what a salt changes</li></ul></li><li><span class="n">8</span> <span class="t">Network and Cloud Security, Residency and Sovereignty</span></li><li class="on"><span class="n">9</span> <span class="t">Application Security and Open Banking</span><ul class="own"><li>Three attacks on a website that students try and then stop: SQL injection, cross-site scripting and forged requests</li></ul></li><li><span class="n">10</span> <span class="t">Data Protection and Privacy Engineering</span></li><li><span class="n">11</span> <span class="t">Security Architecture in Practice</span></li><li><span class="n">12</span> <span class="t">Zero Trust Architecture</span></li><li><span class="n">13</span> <span class="t">Post Quantum Migration</span></li><li><span class="n">14</span> <span class="t">Critical Infrastructure and Operational Technology</span></li><li><span class="n">15</span> <span class="t">Telecommunications and Digital Infrastructure</span></li><li><span class="n">16</span> <span class="t">Healthcare Security</span></li><li><span class="n">17</span> <span class="t">Financial Services Security</span></li><li><span class="n">18</span> <span class="t">Government, Smart Cities and Digital Services</span></li><li><span class="n">19</span> <span class="t">Security Operations, Threat Intelligence and Incident Response</span></li><li><span class="n">20</span> <span class="t">Offensive Security and Assurance</span></li><li class="on"><span class="n">21</span> <span class="t">People, Culture and Workforce</span><ul class="own"><li>Where a link really goes: how to read an address from its end, also when it ends in com.kw or gov.sa</li></ul></li><li><span class="n">22</span> <span class="t">Emerging Technologies</span></li><li><span class="n">23</span> <span class="t">Cyber Resilience and National Strategy</span></li></ol>
-    </div>
-    </div>
-  </section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>Manara is independent work by Ali AlEnezi, made for teaching. Everything in it is an imitation that runs in your browser and contacts no other site. Try what you learn only on systems you own or have written permission to test, and do not type a password you really use.</p></div>
-    <ul>
-      <li><a href="../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/Manara">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div><p>Manara is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait. It is made for teaching and represents no company or authority. The name is Arabic for a lighthouse.</p><p>Try what you learn only on a system you own or have written permission to test.</p></div><ul><li><a href="https://github.com/SiteQ8/Manara">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li></ul></div></footer>
 </body>
 </html>

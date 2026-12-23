@@ -505,7 +505,7 @@
   function button(root, text, press, first) { var b = el("button", first ? "btn first" : "btn", esc(text)); b.type = "button"; b.onclick = press; root.appendChild(b); return b; }
   function track(root) { var t = el("div", "track"), i = el("i"); t.appendChild(i); root.appendChild(t); return function (share, kind) { i.style.setProperty("--w", share); i.className = kind; }; }
 
-  // the link as it was typed, with light on the part that says where it goes
+  // the link as it was typed, with a line under the part that says where it goes
   function lightUp(url) {
     var from = url.indexOf("://") >= 0 ? url.indexOf("://") + 3 : 0;
     var stop = url.slice(from).search(/[\/?#\\]/), to = stop < 0 ? url.length : from + stop;
@@ -589,7 +589,7 @@
       }
       inp.oninput = draw; how.onchange = draw; draw();
     } },
-    phish: { title: "Find where a link really goes", hint: "The light falls on the real domain. Everything else in the link is only what somebody chose to write.", draw: function (root) { linkExercise(root, false); } },
+    phish: { title: "Find where a link really goes", hint: "The real domain is underlined. Everything else in the link is only what somebody chose to write.", draw: function (root) { linkExercise(root, false); } },
     sqli: { title: "Break into a pretend login", hint: "The table has three users and it is not a real database. The password below is the classic injection.", draw: function (root) {
       var u = field(root, "User name", "admin"), p = field(root, "Password", "' OR '1'='1");
       var how = choice(root, "How the site builds its query", [["paste", "It pastes the input into the query"], ["safe", "It sends the input separately, as parameters"]]), c = row(root), o = out(root);

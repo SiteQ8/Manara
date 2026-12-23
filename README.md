@@ -1,23 +1,18 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="Manara">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Manara
 
-# Manara
+<!-- film -->
+![Ten seconds of Manara: in lesson 6 a pretend login refuses a wrong password, is fooled by a line of text, and refuses the same line once it is repaired](docs/about/flow.gif)
 
-Manara (منارة is Arabic for a lighthouse) is twelve short security lessons for people who are starting out. Each one explains an idea in plain words, gives you something to try in the browser, and ends with the habit that protects you.
+Twelve short lessons on protecting yourself, each with something to try.
 
-**[Open the lessons](https://siteq8.github.io/Manara/)**
+**[Open it](https://siteq8.github.io/Manara/)** | [How it works](https://siteq8.github.io/Manara/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
-![The SQL injection lesson: a pretend login, the query that ran and what it let in](docs/screenshots/sql-injection.png)
+They are for people who are starting out. Each lesson explains an idea in plain words, gives you something to try in the browser, and ends with the habit that protects you. The film shows lesson 6, and [the page about Manara](https://siteq8.github.io/Manara/about/) lets you do the same lesson on the spot, in English or in Arabic. The name is Arabic for a lighthouse (منارة).
 
 ## The lessons
 
-| | Lesson | What you do in it |
+| No. | Lesson | What you do in it |
 | --- | --- | --- |
 | 1 | Hashing and passwords | Type a password, see its hash and crack it with a short word list, then add a salt and see the same list fail |
 | 2 | The strength of a password | Compare a short clever password with a long plain one, in bits and in time |
@@ -69,43 +64,31 @@ python3 -m unittest discover -s tests
 They cover the Python side. The browser has its own copy of the lessons in `docs/app/lessons.js`, so a correction goes into both, and one of the tests fails when the words of the two differ.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Manara is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The password and its salt go into the chapter on cryptography in my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), the PIN and its lock into the one on identity, the three attacks on websites into application security, and reading a link into the chapter on people.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). A step at which people keep stumbling needs a clearer explanation, in the lesson and in the matching example in the book. It adds:
-
-- A four-digit PIN against somebody who guesses, first with no lock on the account and then with one (chapter 6, Identity, Access and National Digital Identity)
-- Two people with one password and one hash, and what a salt changes (chapter 7, Cryptography and Trust Infrastructure)
-- Three attacks on a website that students try and then stop: SQL injection, cross-site scripting and forged requests (chapter 9, Application Security and Open Banking)
-- Where a link really goes: how to read an address from its end, also when it ends in com.kw or gov.sa (chapter 21, People, Culture and Workforce)
-
-The [About page](https://siteq8.github.io/Manara/about/) shows where each of these lands in the book.
+Manara is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+اثنا عشر درسا قصيرا تحمي بها نفسك، وفي كل درس شيء تجربه بيدك.
 
-تضم منارة 12 درسا قصيرا في أمن المعلومات للمبتدئين، يشرح كل درس فكرة ثم يعطيك ما تجربه بيدك في المتصفح، وينتهي بالعادة التي تحميك.
+**[افتحها](https://siteq8.github.io/Manara/)** | [شرحها](https://siteq8.github.io/Manara/about/ar/)
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+تدخل كلمة المرور وملحها فصل التشفير من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، ويدخل الرقم السري وقفله فصل الهوية والمصادقة، والهجمات الثلاثة على المواقع فصل أمن التطبيقات، وقراءة الرابط فصل العنصر البشري والتوعية.
 
-الخطوة التي يتعثر عندها من يجرب الدروس تحتاج إلى شرح أوضح، في الدرس وفي المثال الذي يقابله في الكتاب.
-
-- كلمتا مرور متطابقتان وبصمة واحدة لهما، ثم ماذا يغير الملح العشوائي (الفصل 5، التشفير)
-- رمز من أربعة أرقام أمام من يخمنه، بلا قفل ثم مع قفل للحساب (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
-- ثلاثة هجمات على موقع واحد يجربها الطالب ثم يوقفها: حقن SQL والبرمجة النصية عبر المواقع والطلبات المزورة (الفصل 9، أمن التطبيقات والتطوير الآمن)
-- أين يذهب الرابط فعلا: كيف يقرأ العنوان من آخره، ولو كان آخره com.kw أو gov.sa (الفصل 17، العنصر البشري والتوعية الأمنية)
-
-في [صفحة عن الأداة](https://siteq8.github.io/Manara/about/ar/) موضع كل إضافة من فصول الكتاب.
+منارة من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

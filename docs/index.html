@@ -11,9 +11,10 @@
 <meta property="og:title" content="Manara: learn security by trying it yourself">
 <meta property="og:description" content="Twelve short lessons in the browser. Each one explains an idea, gives you something to try and ends with the habit that protects you.">
 <meta property="og:url" content="https://siteq8.github.io/Manara/">
+<meta name="theme-color" content="#0b1b31">
 <link rel="icon" type="image/svg+xml" href="about/mark.svg">
 <link rel="stylesheet" href="app/styles.css">
-<meta property="og:image" content="https://siteq8.github.io/Manara/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/Manara/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="about/guide.css">
 </head>
@@ -24,7 +25,7 @@
   <nav class="links" aria-label="Main">
     <a href="#lessons">Lessons</a>
     <a href="#quiz">Quiz</a>
-    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الأداة</span><span data-l="en" lang="en">About</span></a>
+    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">كيف تعمل</span><span data-l="en" lang="en">How it works</span></a>
     <a href="https://github.com/SiteQ8/Manara">GitHub</a>
     <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
   </nav>
@@ -35,8 +36,7 @@
     <section class="light">
       <div class="wrap">
         <div>
-          <h1>Learn security by trying it yourself</h1>
-          <p class="lead">Twelve short lessons. Each one explains an idea, gives you something to try, and ends with the habit that protects you.</p>
+          <h1>Twelve short lessons on protecting yourself, each with something to try</h1>
           <p class="row"><a class="btn first" id="begin" href="#hashing">Start with lesson 1</a></p>
         </div>
         <div class="try" id="try"><h2>Where does this link really go?</h2></div>
@@ -114,7 +114,7 @@ python3 -m manara serve --open</pre>
   <div class="sq-card">
     <p class="sq-n"></p>
     <div aria-live="polite">
-      <div class="sq-step" data-at="#try" hidden><h2><span data-l="ar" lang="ar" dir="rtl">تمرين تبدأ به</span><span data-l="en" lang="en" dir="ltr">An exercise to begin with</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب رابطا أو اختر واحدا، فيقع الضوء على النطاق الذي يذهب إليه فعلا.</span><span data-l="en" lang="en" dir="ltr">Type a link or choose one, and the light falls on the domain it really goes to.</span></p></div>
+      <div class="sq-step" data-at="#try" hidden><h2><span data-l="ar" lang="ar" dir="rtl">تمرين تبدأ به</span><span data-l="en" lang="en" dir="ltr">An exercise to begin with</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب رابطا أو اختر واحدا، فيوضع خط تحت النطاق الذي يذهب إليه فعلا.</span><span data-l="en" lang="en" dir="ltr">Type a link or choose one, and the domain it really goes to is underlined.</span></p></div>
       <div class="sq-step" data-at="#lessons" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الدروس</span><span data-l="en" lang="en" dir="ltr">The lessons</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هي 12 درسا يبنى بعضها على بعض، ويتذكر المتصفح ما أنهيته منها.</span><span data-l="en" lang="en" dir="ltr">There are twelve and they build on each other. The browser remembers the ones you finish.</span></p></div>
       <div class="sq-step" data-at=".links a[href=&quot;#quiz&quot;]" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الاختبار</span><span data-l="en" lang="en" dir="ltr">The quiz</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أسئلة على الدروس كلها، ومع كل إجابة شرح لسببها.</span><span data-l="en" lang="en" dir="ltr">Questions on all the lessons, each answered with the reason.</span></p></div>
       <div class="sq-step" data-at="#offline" hidden><h2><span data-l="ar" lang="ar" dir="rtl">بلا اتصال</span><span data-l="en" lang="en" dir="ltr">With no network</span></h2><p><span data-l="ar" lang="ar" dir="rtl">الدروس نفسها تعمل من سطر الأوامر، وهذا يناسب قاعة تدريب معزولة عن الإنترنت.</span><span data-l="en" lang="en" dir="ltr">The same lessons run on the command line, which suits a training room that is off the internet.</span></p></div>
