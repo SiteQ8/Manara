@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import unittest
 
 from manara import entropy, hashing, phishing, sqli
@@ -110,6 +112,16 @@ class TestSqli(unittest.TestCase):
     def test_wrong_password_denied(self):
         self.assertFalse(sqli.vulnerable_login("admin", "nope")["granted"])
         self.assertFalse(sqli.safe_login("admin", "nope")["granted"])
+
+
+
+class TestCommand(unittest.TestCase):
+    def test_a_reader_that_leaves_early_is_no_error(self):
+        listing = subprocess.Popen([sys.executable, "-m", "manara", "list"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        listing.stdout.close()
+        with listing.stderr:
+            self.assertEqual(listing.stderr.read(), b"")
+        self.assertEqual(listing.wait(), 0)
 
 
 if __name__ == "__main__":

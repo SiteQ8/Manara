@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `manara list | head` ends quietly. It used to print an error of Python when the
+  pipe closed.
 - The words of the lessons and of the quiz are edited, and they are the same in
   the browser and in the terminal. A test compares them.
 - The terminal gives the time a PIN holds as the browser does: 12 minutes, or 8
